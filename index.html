@@ -146,16 +146,43 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 /* Einrichtung */
 .foot{margin-top:36px;color:var(--soft);font-size:16px;text-align:center}
 .foot a{color:var(--deep)}
-.set{font-size:18px}
-.set label{display:block;margin:14px 0 6px}
-.set input[type=text],.set input[type=password],.set textarea{width:100%;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
-.set textarea{resize:vertical}
-.set .big{font-size:21px;min-height:60px;margin-top:16px}
-.edit{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:6px 16px 16px;margin:14px 0}
-.edit .check{display:flex;gap:10px;align-items:center}
-.edit .check input{width:26px;height:26px;accent-color:var(--main)}
-.edit .two{display:grid;grid-template-columns:76px 1fr;gap:10px}
-.edit .plain{background:var(--bg);box-shadow:none}
+.set{font-size:17px}
+.set>:not(.bar){max-width:860px;margin-left:auto;margin-right:auto}
+.set h1{font-size:30px;margin-bottom:12px}
+.set input[type=text],.set input[type=password]{width:100%;min-width:0;height:48px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}
+.set input:focus{outline:0;border-color:var(--main)}
+.btn{height:48px;padding:0 18px;border-radius:14px;background:var(--peach);color:var(--ink);font-size:17px;white-space:nowrap}
+.btn.main{background:var(--main);color:var(--main-ink)}
+.set>.btn.quiet{display:block}
+.btn.quiet{background:none;color:var(--soft);text-decoration:underline;padding:0 4px}
+.btn.icon{width:44px;padding:0;background:none;color:var(--soft);font-size:21px;flex:none}
+.btn.icon:disabled{opacity:.25;cursor:default}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-top:10px;margin-bottom:10px}
+.card summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 8px 6px 16px;cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary b{font-size:20px}.card summary small{flex:1;color:var(--soft);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card summary::after{content:"";width:10px;height:10px;margin:0 14px 4px 6px;border:solid var(--soft);border-width:0 3px 3px 0;transform:rotate(45deg);flex:none}
+.card[open]>summary::after{transform:rotate(-135deg);margin-bottom:-6px}
+.ic{font-size:28px;width:34px;text-align:center;flex:none}
+.body{padding:6px 16px 16px;border-top:2px solid var(--bg)}
+.keyrow{display:flex;flex-wrap:wrap;gap:10px;padding-top:10px}.keyrow input{flex:1 1 220px!important;width:auto!important}
+.sethead{display:flex;align-items:center;gap:14px;margin-top:24px}.sethead h2{margin:0;font-size:24px}#saved{flex:1;color:var(--soft);font-size:15px}
+.lab{display:block;color:var(--soft);font-size:15px;margin:12px 0 4px}
+.head2{display:grid;grid-template-columns:64px 1fr 1fr;gap:10px}
+.pick{width:64px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:26px;padding:0}
+.emo{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding:8px;background:var(--bg);border-radius:14px}
+.emo button{width:46px;height:46px;border-radius:12px;background:none;font-size:26px;padding:0}
+.emo input{width:130px!important}
+.sub{display:grid;grid-template-columns:1fr 1.4fr 44px 44px 44px;gap:6px;align-items:center;margin-bottom:6px}
+.sub.h{color:var(--soft);font-size:15px;margin:14px 0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0}
+.opts label{display:flex;align-items:center;gap:10px;min-height:44px}
+.opts input{width:24px;height:24px;accent-color:var(--main)}
+.acts{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.acts .del{background:none;color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:16px;padding:10px 12px 10px 22px;border-radius:18px;background:#33262a;color:#fff;font-size:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+#toast button{height:44px;padding:0 16px;border-radius:12px;background:#ffd9c4;color:#42292a}
+@media (max-width:559px){.sethead{gap:8px}#saved{font-size:13px;white-space:nowrap}.sethead .btn{padding:0 12px}.sub{grid-template-columns:1fr 1fr 32px 32px 32px;gap:2px}.sub .btn.icon{width:32px}.head2{grid-template-columns:64px 1fr}.head2>:last-child{grid-column:1/-1}.set input[type=text]{padding:0 10px}}
 #setMsg{margin-top:14px}
 #setMsg.bad{color:var(--bad)}
 
@@ -178,7 +205,6 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   #playerView h1{font-size:28px}#playerView .big{min-height:78px;font-size:29px}
   #ad,#playErr{font-size:27px;padding:10px 32px}
   #side button{height:68px;min-width:158px;border-radius:34px;font-size:25px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
-  .set{font-size:20px}.set .big{min-height:66px;font-size:24px}
 }
 @media (min-width:560px) and (orientation:portrait){
   #homeView .tiles,#subs,#looks{grid-template-columns:1fr 1fr}#homeView .tile{font-size:clamp(24px,4.2vw,34px)}
@@ -250,15 +276,16 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 <main class="view set" id="setView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1>Einrichtung</h1>
-  <label for="key">API-Schlüssel</label>
-  <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <h2>Kacheln</h2>
+  <details class="card" id="keyBox"><summary><span class="ic">🔑</span><b>Google-Schlüssel</b><small id="keyState"></small></summary>
+    <div class="body"><div class="keyrow"><input type="password" id="key" aria-label="API-Schlüssel" placeholder="API-Schlüssel einfügen" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn" id="eye">Anzeigen</button><button class="btn main" id="save">Speichern und prüfen</button></div>
+      <div id="setMsg" role="status"></div></div></details>
+  <div class="sethead"><h2>Kategorien</h2><span id="saved" role="status"></span><button class="btn main" id="addTile">+ Kategorie</button></div>
   <div id="edits"></div>
-  <button class="big plain" id="addTile">Kachel hinzufügen</button>
-  <button class="big" id="save">Speichern und prüfen</button>
-  <div id="setMsg" role="status"></div>
+  <button class="btn quiet" id="reset">Standard-Kategorien wiederherstellen</button>
   <div class="foot">Diese App nutzt YouTube-API-Dienste. <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Nutzungsbedingungen</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutz</a></div>
 </main>
+<div id="toast" role="status" hidden><span></span><button>Rückgängig</button></div>
 
 <script>
 'use strict';
@@ -333,6 +360,7 @@ let current = null, listKey = null, listScroll = 0;
 function show(s){
   if (current && current.view === 'list') listScroll = scrollY;
   if (current && current.view === 'player') stopPlayer();
+  hideToast();
   stopMic();
   const old = current; current = s;
   for (const v of ['home','cat','list','player','look','set']) $(v+'View').hidden = v !== s.view;
@@ -624,37 +652,101 @@ hold.onclick = () => { hold.textContent = 'Gedrückt halten'; setTimeout(() => {
 hold.oncontextmenu = e => e.preventDefault();
 hold.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go({view:'set'}); } };
 
-function editRow(t = {}){
-  const d = document.createElement('div'); d.className = 'edit';
-  d.innerHTML = `<div class="two"><label>Bild<input type="text" class="i"></label><label>Name<input type="text" class="n"></label></div>
-  <label>Sucht nach<input type="text" class="s"></label>
-  <label>Unterkategorien (eine pro Zeile: Name = Suche)<textarea class="u" rows="4"></textarea></label>
-  <label class="check"><input type="checkbox" class="f"> Nur Videos der letzten 2 Tage</label>
-  <label class="check"><input type="checkbox" class="g"> Nur lange Videos (über 20 Minuten)</label>
-  <button type="button" class="big plain">Entfernen</button>`;
-  d.querySelector('.i').value = t.icon || '⭐'; d.querySelector('.n').value = t.name || '';
-  d.querySelector('.s').value = t.q || ''; d.querySelector('.f').checked = !!t.fresh; d.querySelector('.g').checked = !!t.long;
-  d.querySelector('.u').value = (t.subs || []).map(x => x.name === x.q ? x.name : x.name + ' = ' + x.q).join('\n');
-  d.querySelector('button').onclick = () => d.remove();
-  return d;
+const EMOJI = '🎶 📰 🍲 🐱 🐶 🐦 🌷 🌳 🏔️ 🌊 🪑 🎬 🧩 📺 🎭 ⚽ 🚂 ✈️ 🚗 🏰 📖 🧶 🔨 🎨 ⛪ 🩺 💻 ⭐'.split(' ');
+let cfg = [], openAt = -1;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const btn = (cls, text, label, fn) => { const b = el('button', 'btn ' + cls, text); if (label) { b.setAttribute('aria-label', label); b.title = label; } b.onclick = fn; return b; };
+// Leeres Suchfeld heißt: Es wird nach dem Namen gesucht
+function field(o, key, label, hint, after){
+  const i = el('input'); i.type = 'text'; i.setAttribute('aria-label', label); i.placeholder = hint || '';
+  i.value = key === 'q' && o.q === o.name ? '' : o[key] || '';
+  i.oninput = () => { const same = key === 'name' && (!o.q || o.q === o.name); o[key] = i.value; if (same) o.q = i.value; saveCfg(); if (after) after(); };
+  return i;
 }
+let savedTimer = 0;
+function saveCfg(){
+  const neat = x => { const name = (x.name || '').trim(), q = (x.q || '').trim(); return {...x, name:name || q, q:q || name}; };
+  const ok = store.set('tiles', cfg.map(neat).filter(t => t.q).map(t => ({...t, icon:t.icon || '⭐', subs:(t.subs || []).map(neat).filter(x => x.q)}))) && store.set('tilesVersion', 5);
+  $('saved').textContent = ok ? '✓ Gespeichert' : 'Speichern nicht möglich';
+  clearTimeout(savedTimer); if (ok) savedTimer = setTimeout(() => { $('saved').textContent = ''; }, 2000);
+}
+let toastTimer = 0;
+function hideToast(){ clearTimeout(toastTimer); $('toast').hidden = true; }
+function undoable(text, change){
+  const before = JSON.stringify(cfg), at = openAt; change(); saveCfg(); drawCfg();
+  $('toast').firstElementChild.textContent = text; $('toast').hidden = false;
+  $('toast').lastElementChild.onclick = () => { cfg = JSON.parse(before); openAt = at; saveCfg(); drawCfg(); hideToast(); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 7000);
+}
+function swap(list, i, d){ [list[i], list[i+d]] = [list[i+d], list[i]]; }
+function drawCfg(){
+  $('edits').replaceChildren(...cfg.map((t, i) => {
+    t.subs = t.subs || [];
+    const d = el('details', 'card'); d.open = i === openAt;
+    const sum = el('summary'), ic = el('span', 'ic', t.icon || '⭐'), nm = el('b', '', t.name || 'Neue Kategorie'), info = el('small');
+    const head = () => { ic.textContent = t.icon || '⭐'; nm.textContent = t.name || 'Neue Kategorie'; info.textContent = t.subs.map(x => x.name).filter(Boolean).join(', ') || 'keine Unterkategorien'; };
+    const move = (sign, by) => { const b = btn('icon', sign, by < 0 ? 'Nach oben' : 'Nach unten', e => {
+      e.preventDefault(); swap(cfg, i, by); if (openAt === i) openAt = i + by; else if (openAt === i + by) openAt = i; saveCfg(); drawCfg(); });
+      b.disabled = i + by < 0 || i + by >= cfg.length; return b; };
+    head(); sum.append(ic, nm, info, move('↑', -1), move('↓', 1));
+    const body = el('div', 'body');
+    d.append(sum, body);
+    const fill = () => {
+      const h = el('div', 'head2'), p = el('button', 'pick', t.icon || '⭐'), n = el('div'), q = el('div'), a = el('div'), emo = el('div', 'emo'); emo.hidden = true;
+      p.setAttribute('aria-label', 'Bild ändern'); p.onclick = () => { emo.hidden = !emo.hidden; };
+      const setIcon = x => { t.icon = x; p.textContent = x || '⭐'; head(); saveCfg(); };
+      const own = el('input'); own.type = 'text'; own.placeholder = 'Anderes Emoji'; own.setAttribute('aria-label', 'Anderes Emoji'); own.oninput = () => setIcon(own.value.trim());
+      emo.append(...EMOJI.map(x => { const b = el('button', '', x); b.onclick = () => { setIcon(x); emo.hidden = true; }; return b; }), own);
+      a.append(el('span', 'lab', 'Bild'), p); n.append(el('span', 'lab', 'Name'), field(t, 'name', 'Name', '', head));
+      q.append(el('span', 'lab', 'YouTube-Suche bei „Alles anzeigen“'), field(t, 'q', 'YouTube-Suche', 'wie Name'));
+      h.append(a, n, q);
+      const sh = el('div', 'sub h'); sh.append(el('span', '', 'Unterkategorie'), el('span', '', 'YouTube-Suche')); sh.hidden = !t.subs.length;
+      const rows = t.subs.map((x, k) => {
+        const r = el('div', 'sub');
+        const mv = (sign, by) => { const b = btn('icon', sign, by < 0 ? 'Nach oben' : 'Nach unten', () => { swap(t.subs, k, by); saveCfg(); drawCfg(); }); b.disabled = k + by < 0 || k + by >= t.subs.length; return b; };
+        r.append(field(x, 'name', 'Name der Unterkategorie', 'Name', head), field(x, 'q', 'YouTube-Suche', 'wie Name'), mv('↑', -1), mv('↓', 1),
+          btn('icon', '✕', 'Entfernen', () => undoable(`„${x.name || 'Unterkategorie'}“ entfernt`, () => t.subs.splice(k, 1))));
+        return r;
+      });
+      const opts = el('div', 'opts');
+      for (const [key, label] of [['fresh', 'Nur die letzten 2 Tage'], ['long', 'Nur über 20 Minuten']]) {
+        const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!t[key]; c.onchange = () => { t[key] = c.checked; saveCfg(); };
+        l.append(c, label); opts.append(l);
+      }
+      const acts = el('div', 'acts');
+      acts.append(btn('', '+ Unterkategorie', '', () => { t.subs.push({name:'', q:''}); drawCfg(); const f = $('edits').children[i].querySelectorAll('.sub:not(.h)'); f[f.length-1].querySelector('input').focus(); }),
+        btn('del', 'Kategorie löschen', '', () => undoable(`„${t.name || 'Kategorie'}“ gelöscht`, () => { cfg.splice(i, 1); openAt = -1; })));
+      body.replaceChildren(h, emo, sh, ...rows, acts, opts);
+      body.append(opts, acts);
+      const add = acts.firstElementChild; body.insertBefore(add, opts);
+    };
+    if (d.open) fill();
+    d.ontoggle = () => {
+      if (d.open) { if (!body.childElementCount) fill(); if (openAt !== i) { openAt = i; [...$('edits').children].forEach((o, k) => { if (k !== i) o.open = false; }); } }
+      else if (openAt === i) openAt = -1;
+    };
+    return d;
+  }));
+}
+function keyInfo(){ const k = store.get('key', ''); $('keyState').textContent = k ? '✓ hinterlegt' : 'fehlt noch'; return k; }
 function drawSettings(){
-  $('key').value = store.get('key', ''); $('setMsg').textContent = '';
-  $('edits').replaceChildren(...tiles().map(editRow));
+  $('key').value = keyInfo(); $('key').type = 'password'; $('eye').textContent = 'Anzeigen'; $('setMsg').textContent = ''; $('saved').textContent = '';
+  $('keyBox').open = !$('key').value;
+  cfg = JSON.parse(JSON.stringify(tiles())); openAt = -1; drawCfg();
 }
-$('addTile').onclick = () => { const r = editRow(); $('edits').append(r); r.querySelector('.n').focus(); };
+$('eye').onclick = () => { const h = $('key').type === 'password'; $('key').type = h ? 'text' : 'password'; $('eye').textContent = h ? 'Verbergen' : 'Anzeigen'; };
+$('addTile').onclick = () => {
+  cfg.push({icon:'⭐', name:'', q:'', subs:[]}); openAt = cfg.length - 1; drawCfg();
+  const c = $('edits').lastElementChild; c.querySelector('.head2 input').focus(); c.scrollIntoView({block:'center'});
+};
+$('reset').onclick = () => undoable('Standard wiederhergestellt', () => { cfg = JSON.parse(JSON.stringify(DEFAULT_TILES)); openAt = -1; });
 $('save').onclick = async () => {
   const tell = (t, bad) => { $('setMsg').textContent = t; $('setMsg').className = bad ? 'bad' : ''; };
   const key = $('key').value.trim();
-  const ok = store.set('tiles', [...$('edits').children].map(d => {
-    const v = c => d.querySelector(c).value.trim();
-    return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked, long:d.querySelector('.g').checked,
-      subs:v('.u').split('\n').map(l => { const [n, ...q] = l.split('='); return {name:n.trim(), q:q.join('=').trim() || n.trim()}; }).filter(x => x.name)};
-  }).filter(t => t.q)) && store.set('tilesVersion', 5) && store.set('key', key);
-  if (!ok) return tell('Speichern ist auf diesem Gerät nicht möglich. Ist der private Modus an?', true);
-  if (!key) return tell('Kacheln gespeichert. Es fehlt noch der Schlüssel.', true);
-  tell('Schlüssel wird geprüft …'); $('save').disabled = true;
-  try { await api('videos', {part:'id', id:'jNQXAC9IVRw'}, key); tell('✓ Alles gespeichert, der Schlüssel funktioniert.'); }
+  if (!key) return tell('Bitte zuerst den Schlüssel einfügen.', true);
+  if (!store.set('key', key)) return tell('Speichern ist auf diesem Gerät nicht möglich. Ist der private Modus an?', true);
+  keyInfo(); tell('Schlüssel wird geprüft …'); $('save').disabled = true;
+  try { await api('videos', {part:'id', id:'jNQXAC9IVRw'}, key); tell('✓ Gespeichert, der Schlüssel funktioniert.'); }
   catch (e) {
     tell(({offline:TEXT.offline, quota:'Der Schlüssel stimmt, aber das Tageslimit ist erreicht.',
       referrer:'Google lehnt diese Internetadresse ab. Beim Schlüssel muss stehen: ' + location.origin + '/*',
