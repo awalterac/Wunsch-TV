@@ -12,11 +12,19 @@
 <style>
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
-:root{--ink:#42292a;--soft:#76534d;--bg:#fdf4ec;--card:#fff;--main:#b04c45;--deep:#7d3233;--peach:#ffd9c4;--line:#e6cabd;--bad:#96201f;--shadow:0 3px 14px rgba(125,50,51,.12)}
+:root,[data-theme=rot]{--g1:#fbdfd2;--bg:#fdf4ec;--card:#ffffff;--ink:#42292a;--soft:#76534d;--main:#b04c45;--main-ink:#ffffff;--deep:#7d3233;--peach:#ffd9c4;--line:#e6cabd;--bad:#96201f}
+[data-theme=blau]{--g1:#cfe6fa;--bg:#f1f8fd;--card:#ffffff;--ink:#1f3244;--soft:#4c6478;--main:#2a6cab;--main-ink:#ffffff;--deep:#1f5587;--peach:#cfe4f7;--line:#bfd6e8;--bad:#96201f}
+[data-theme=meer]{--g1:#c3ebe6;--bg:#effaf8;--card:#ffffff;--ink:#1d3a3c;--soft:#456264;--main:#1c7577;--main-ink:#ffffff;--deep:#155a5c;--peach:#c8ecea;--line:#b5d9d7;--bad:#96201f}
+[data-theme=gruen]{--g1:#d5ebcf;--bg:#f5faf0;--card:#ffffff;--ink:#263a2a;--soft:#4e6451;--main:#3c7849;--main-ink:#ffffff;--deep:#2d5f3a;--peach:#d3ebcf;--line:#c4dabf;--bad:#96201f}
+[data-theme=gelb]{--g1:#ffe7a0;--bg:#fffaeb;--card:#ffffff;--ink:#40331a;--soft:#6b5b37;--main:#965b08;--main-ink:#ffffff;--deep:#7a4a08;--peach:#ffe3a0;--line:#ecd7a0;--bad:#96201f}
+[data-theme=lila]{--g1:#e1d6f5;--bg:#f8f5fd;--card:#ffffff;--ink:#352b4a;--soft:#635a7a;--main:#7555ad;--main-ink:#ffffff;--deep:#573d89;--peach:#e4daf6;--line:#d3c7e8;--bad:#96201f}
+[data-theme=rosa]{--g1:#fbd5e2;--bg:#fef4f8;--card:#ffffff;--ink:#46283a;--soft:#785468;--main:#ad4675;--main-ink:#ffffff;--deep:#83305a;--peach:#fcd6e4;--line:#ecc4d5;--bad:#96201f}
+[data-theme=nacht]{--g1:#2f3860;--bg:#1a1f33;--card:#2c3350;--ink:#f3f0e8;--soft:#c0c4d6;--main:#f0b866;--main-ink:#2a1f0c;--deep:#ffd79a;--peach:#454d70;--line:#4f5880;--bad:#ffb4a8;color-scheme:dark}
+:root{--shadow:0 3px 14px rgba(60,40,40,.13)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(#fbdfd2,#fdf4ec 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--g1),var(--bg) 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
@@ -26,19 +34,19 @@ h1{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0 16px;overflow-wr
 h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 
 /* Knöpfe */
-.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;padding:10px 20px;font-size:25px;border-radius:36px;background:var(--main);color:#fff}
-.plain{background:#fff;color:var(--deep);box-shadow:var(--shadow)}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;padding:10px 20px;font-size:25px;border-radius:36px;background:var(--main);color:var(--main-ink)}
+.plain{background:var(--card);color:var(--deep);box-shadow:var(--shadow)}
 #full{background:var(--peach);color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .row>.big{flex:1 1 auto;width:auto;max-width:100%}
 .row>.solo{flex-basis:100%}
 .bar{position:sticky;top:0;z-index:2;margin:0 0 14px;padding:8px 0;pointer-events:none}
-.back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:66px;padding:0 28px 0 18px;border-radius:33px;font-size:25px;background:#fff;color:var(--deep);box-shadow:var(--shadow)}
+.back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:66px;padding:0 28px 0 18px;border-radius:33px;font-size:25px;background:var(--card);color:var(--deep);box-shadow:var(--shadow)}
 .back svg{width:32px;height:32px}
 
 /* Kacheln */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{min-width:0;padding:8px 6px;border-radius:26px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.tile{min-width:0;padding:8px 6px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .tile span{font-size:40px;line-height:1.1}
 #subs .tile{min-height:112px;font-size:clamp(19px,5.9vw,25px)}
 #all{margin-top:16px}
@@ -46,16 +54,18 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 /* Startseite: 8 Kacheln passen ohne Scrollen, bei mehr wird die Seite länger */
 #homeView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 #homeView>*{flex:none}
-#homeView h1{font-size:clamp(20px,7.1vw,34px);text-align:center;margin:0}
-#mic{display:flex;flex-direction:column;align-items:center;justify-content:center;width:124px;height:124px;margin:18px auto 20px;border-radius:50%;background:var(--main);color:#fff;font-size:19px;line-height:1.1;box-shadow:0 0 0 11px rgba(176,76,69,.15)}
+.top{display:flex;align-items:center;gap:10px;min-height:50px}
+#homeView h1{flex:1;font-size:clamp(18px,6vw,34px);margin:0}
+#lookBtn{flex:none;width:50px;height:50px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:27px;line-height:1;padding:0}
+#mic{display:flex;flex-direction:column;align-items:center;justify-content:center;width:124px;height:124px;margin:18px auto 20px;border-radius:50%;background:var(--main);color:var(--main-ink);font-size:19px;line-height:1.1;box-shadow:0 0 0 11px color-mix(in srgb,var(--main) 16%,transparent)}
 #mic svg{width:54px;height:54px}
 #mic.on{background:var(--deep);animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(176,76,69,.2)}}
+@keyframes pulse{50%{box-shadow:0 0 0 18px color-mix(in srgb,var(--main) 22%,transparent)}}
 @media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
-.field{display:flex;align-items:center;height:62px;padding:0 6px 0 22px;border-radius:31px;background:#fff;box-shadow:var(--shadow)}
+.field{display:flex;align-items:center;height:62px;padding:0 6px 0 22px;border-radius:31px;background:var(--card);box-shadow:var(--shadow)}
 .field:focus-within{outline:4px solid var(--main)}
 .field input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:23px;padding:0}
-.field input::placeholder{color:#80625c;opacity:1}
+.field input::placeholder{color:var(--soft);opacity:1}
 #go{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--peach);color:var(--deep)}
 #go svg{width:30px;height:30px}
 #homeView .tiles{flex:1 0 auto;margin-top:12px;gap:10px;grid-auto-rows:minmax(80px,1fr)}
@@ -69,7 +79,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   #mic{flex-direction:row;gap:10px;width:100%;height:62px;margin:12px 0 10px;border-radius:31px;font-size:24px;box-shadow:none}#mic svg{width:34px;height:34px}
 }
 @media (max-height:659px){
-  #homeView h1{font-size:22px}#mic{height:54px;margin:8px 0}.field{height:54px}#go{width:44px;height:44px}
+  #lookBtn{width:42px;height:42px;font-size:23px}.top{min-height:42px}#mic{height:54px;margin:8px 0}.field{height:54px}#go{width:44px;height:44px}
   #homeView .tiles{grid-auto-rows:minmax(72px,1fr);gap:8px;margin-top:8px}#homeView .tile{font-size:19px;gap:0;border-radius:20px}#homeView .tile span{font-size:30px}
   #recentBtn,#hold{min-height:42px}.foot2{margin-top:8px}
 }
@@ -77,51 +87,71 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 @media (min-width:560px) and (min-height:720px){#searchForm{width:min(100%,640px);margin:0 auto}#homeView .tiles{margin-top:24px;gap:16px}#homeView .tile{gap:10px}#homeView .tile span{font-size:60px}#mic{width:150px;height:150px;font-size:22px;margin:24px auto 28px}#mic svg{width:66px;height:66px}}
 @media (orientation:landscape) and (max-height:520px){
   #homeView{display:grid;grid-template-columns:minmax(210px,30%) 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}
-  #homeView h1{font-size:20px}#homeView .tiles{grid-column:2;grid-row:1/4;margin:0}
+  #homeView h1{font-size:18px}#homeView .tiles{grid-column:2;grid-row:1/4;margin:0}
   .foot2{flex-direction:column;justify-content:flex-end}#recentBtn{flex:none}#homeView .tile{font-size:clamp(14px,2.1vw,20px)}
 }
 
 /* Ergebnisse */
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.video{display:block;text-align:left;padding:0;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;width:100%}
-.pic{position:relative;aspect-ratio:16/9;background:#f3dcd0}
+.video{display:block;text-align:left;padding:0;background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;width:100%}
+.pic{position:relative;aspect-ratio:16/9;background:var(--peach)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .dur{position:absolute;right:12px;bottom:12px;background:rgba(66,41,42,.92);color:#fff;border-radius:14px;padding:2px 12px;font-size:19px}
 .txt{padding:14px 18px 18px}
 .ttl{font-size:23px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .chn{color:var(--soft);font-size:19px;margin-top:6px}
-#msg,#playErr,#ad{padding:20px;background:#fff;border-radius:26px;box-shadow:var(--shadow)}
+#msg,#playErr,#ad{padding:20px;background:var(--card);border-radius:26px;box-shadow:var(--shadow)}
 #msg{font-size:25px}#playErr,#ad{margin:14px 0 0;font-size:21px}
 #more{margin-top:20px}
 
-/* Player */
-#frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
+/* Player: alles auf einer Seite */
+#playerView{display:flex;flex-direction:column;gap:14px;height:100vh;height:100dvh;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#playerView .bar{position:static;margin:0;padding:0;flex:none}
+#stage{position:relative;flex:0 1 calc((min(100vw,1000px) - 36px)*.5625);min-height:120px;container-type:size;display:grid;place-items:center}
+#frame{width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
-#playerView h1{font-size:25px;line-height:1.3;margin:18px 0}
+#info{flex:none}
+#playerView h1{font-size:23px;line-height:1.3;margin:0;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#playErr,#ad{padding:12px 18px;font-size:20px;line-height:1.3;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+#ad{background:var(--peach);color:var(--ink);text-align:center;font-size:22px}
+#playerView .row{flex:none}
 #side{display:none}
-#adSide{color:#fff;font-size:17px;text-align:center;align-self:center;padding:4px 0}
-#stage:fullscreen{display:flex;background:#000}
-#stage:fullscreen #frame{flex:1;min-width:0;min-height:0;width:auto;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:0}
-#stage:fullscreen #side{display:flex;flex-direction:column;gap:8px;flex:none;width:124px;padding:8px;background:#000}
-#side button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:26px;background:#4f3735;color:#fff;font-size:23px}
-#side #pp2{background:var(--main)}
-#side svg{width:44px;height:44px}
-@media (orientation:portrait){#stage:fullscreen{flex-direction:column}#stage:fullscreen #side{width:100%;height:120px;flex-direction:row}#side button{flex-direction:row}}
-@media (orientation:landscape) and (max-height:560px){#frame{max-height:72vh;width:auto;margin:auto}}
+#stage:fullscreen{background:#000}
+#stage:fullscreen #frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+/* Schwebende Knöpfe: bei Werbung höher, damit „Überspringen“ frei bleibt */
+#stage:fullscreen #side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));transition:bottom .25s}
+#stage:fullscreen #side.ad{bottom:calc(130px + env(safe-area-inset-bottom))}
+#side button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:126px;height:58px;padding:0 16px 0 12px;border-radius:29px;background:rgba(40,28,28,.82);color:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
+#side svg{width:28px;height:28px}
+#adSide{background:rgba(40,28,28,.82);color:#fff;font-size:17px;text-align:center;padding:6px 12px;border-radius:18px}
+@media (max-height:719px){#playerView{gap:10px}#playerView .back{height:54px;font-size:22px}#playerView .big{min-height:58px;font-size:22px}#playerView .row{gap:10px}#playerView h1{font-size:21px}}
+@media (min-width:700px){#playerView .row{flex-wrap:nowrap}#playerView .row>.big{flex:1 1 0}#playerView h1{min-height:1.3em;-webkit-line-clamp:1;text-align:center}}
+@media (orientation:landscape) and (max-height:520px){
+  #playerView{display:grid;grid-template-columns:1fr minmax(190px,27%);grid-template-rows:auto 1fr auto;gap:8px 14px;max-width:none;padding-top:10px;padding-bottom:10px}
+  #stage{grid-column:1;grid-row:1/4;min-height:0;height:100%}#playerView .bar{grid-column:2}#info{grid-column:2;overflow:hidden}
+  #playerView .row{grid-column:2;flex-direction:column;flex-wrap:nowrap;gap:8px}#playerView .row>.big{flex:none;width:100%;min-height:48px;font-size:20px;padding:4px 10px}
+  #playerView .back{height:48px;font-size:20px}#playerView h1{font-size:16px;-webkit-line-clamp:2;text-align:left}#ad,#playErr{font-size:16px;padding:8px 10px}
+}
+
+/* Farbauswahl */
+#looks .tile{position:relative;min-height:112px;background:linear-gradient(var(--g1),var(--bg)) border-box;color:var(--ink);font-size:clamp(17px,5vw,22px);gap:8px;border:4px solid transparent}
+#looks .tile[aria-pressed=true]{border-color:var(--main)}
+#looks i{display:flex;gap:6px}#looks i b{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+#looks em{position:absolute;top:6px;right:10px;font-style:normal;font-size:24px;color:var(--deep)}
 
 /* Einrichtung */
 .foot{margin-top:36px;color:var(--soft);font-size:16px;text-align:center}
 .foot a{color:var(--deep)}
 .set{font-size:18px}
 .set label{display:block;margin:14px 0 6px}
-.set input[type=text],.set input[type=password],.set textarea{width:100%;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:18px;background:#fff}
+.set input[type=text],.set input[type=password],.set textarea{width:100%;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
 .set textarea{resize:vertical}
 .set .big{font-size:21px;min-height:60px;margin-top:16px}
-.edit{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:6px 16px 16px;margin:14px 0}
+.edit{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:6px 16px 16px;margin:14px 0}
 .edit .check{display:flex;gap:10px;align-items:center}
 .edit .check input{width:26px;height:26px;accent-color:var(--main)}
 .edit .two{display:grid;grid-template-columns:76px 1fr;gap:10px}
-.edit .plain{background:#fdf0e8;box-shadow:none}
+.edit .plain{background:var(--bg);box-shadow:none}
 #setMsg{margin-top:14px}
 #setMsg.bad{color:var(--bad)}
 </style>
@@ -129,7 +159,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 <body>
 
 <main class="view" id="homeView" hidden>
-  <h1>Was möchtest du sehen?</h1>
+  <div class="top"><h1>Was möchtest du sehen?</h1><button id="lookBtn" aria-label="Farben ändern">🎨</button></div>
   <form id="searchForm" role="search">
     <button type="button" id="mic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
@@ -160,16 +190,22 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <div id="stage"><div id="frame"></div>
-    <div id="side"><div id="adSide" hidden>Vielleicht Werbung</div><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
+    <div id="side"><div id="adSide" hidden></div><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
     <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div></div>
-  <div id="ad" role="status" hidden>Das Video läuft gleich weiter. Vielleicht kommt gerade Werbung.</div>
+  <div id="info"><div id="ad" role="status" hidden></div>
   <div id="playErr" role="alert" hidden></div>
-  <h1 id="playTitle"></h1>
+  <h1 id="playTitle"></h1></div>
   <div class="row">
     <button class="big" id="pp">Anhalten</button>
     <button class="big" id="full">Großes Bild</button>
     <button class="big plain solo" id="again">Von vorne</button>
   </div>
+</main>
+
+<main class="view" id="lookView" hidden>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <h1>Welche Farbe gefällt dir?</h1>
+  <div class="tiles" id="looks"></div>
 </main>
 
 <main class="view set" id="setView" hidden>
@@ -260,7 +296,7 @@ function show(s){
   if (current && current.view === 'player') stopPlayer();
   stopMic();
   const old = current; current = s;
-  for (const v of ['home','cat','list','player','set']) $(v+'View').hidden = v !== s.view;
+  for (const v of ['home','cat','list','player','look','set']) $(v+'View').hidden = v !== s.view;
   if (s.view === 'home') drawHome();
   if (s.view === 'cat') drawCat(s.tile);
   if (s.view === 'list') {
@@ -269,6 +305,7 @@ function show(s){
     listKey = k; openList(s);
   }
   if (s.view === 'player') openPlayer(s.video);
+  if (s.view === 'look') drawLooks();
   if (s.view === 'set') drawSettings();
   scrollTo(0, 0);
 }
@@ -278,6 +315,28 @@ function go(s){
 }
 addEventListener('popstate', e => show(e.state || {view:'home'}));
 document.querySelectorAll('.back').forEach(b => b.onclick = () => history.back());
+
+/* ---------- Farben ---------- */
+const LOOKS = {rot:'Warmes Rot', blau:'Himmelblau', meer:'Meeresbrise', gruen:'Frühlingswiese',
+  gelb:'Sonnenblume', lila:'Lavendel', rosa:'Rosengarten', nacht:'Abendruhe'};
+function setLook(k){
+  if (!LOOKS[k]) k = 'rot';
+  document.documentElement.dataset.theme = k;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--g1').trim();
+  return k;
+}
+function drawLooks(){
+  const now = document.documentElement.dataset.theme;
+  $('looks').replaceChildren(...Object.entries(LOOKS).map(([k, name]) => {
+    const b = document.createElement('button'); b.className = 'tile'; b.dataset.theme = k; b.setAttribute('aria-pressed', k === now);
+    b.innerHTML = '<i aria-hidden="true"><b style="background:var(--main)"></b><b style="background:var(--peach)"></b><b style="background:var(--card)"></b></i>' + (k === now ? '<em aria-hidden="true">✓</em>' : '');
+    b.append(name);
+    b.onclick = () => { store.set('theme', setLook(k)); drawLooks(); };
+    return b;
+  }));
+}
+$('lookBtn').onclick = () => go({view:'look'});
+setLook(store.get('theme', 'rot'));
 
 /* ---------- Startseite ---------- */
 function drawHome(){
@@ -436,19 +495,33 @@ function loadYT(){
     document.head.append(s);
   });
 }
-function playError(t){ $('playErr').textContent = t; $('playErr').hidden = !t; }
-// YouTube meldet Werbung nicht. Hinweis zeigen, wenn das Video laufen soll, die Zeit aber stehen bleibt.
-let adTimer = 0;
-function showAd(on){ $('ad').hidden = $('adSide').hidden = !on; }
-function watchAd(me){
-  let last = -1, since = Date.now();
-  clearInterval(adTimer);
+function playError(t){ $('playErr').textContent = t; $('playErr').hidden = !t; $('playTitle').hidden = !!t; }
+// Bei Werbung meldet der Player den Zustand -1, obwohl die Zeit läuft. progressState nennt die Länge des Werbespots.
+let adTimer = 0, adOn = false, moving = false, clipLen = 0;
+addEventListener('message', e => {
+  if (e.origin !== 'https://www.youtube.com' || !player || e.source !== $('frame').firstElementChild?.contentWindow) return;
+  try { const p = JSON.parse(e.data).info?.progressState; if (p && p.duration) clipLen = p.duration; } catch {}
+});
+function showAd(on, left){
+  adOn = on;
+  $('ad').hidden = $('adSide').hidden = !on; $('side').classList.toggle('ad', on);
+  $('playTitle').hidden = on || !$('playErr').hidden;
+  if (!on) return;
+  const t = left > 0 ? `Werbung, noch ${left} Sek.` : 'Werbung';
+  $('ad').textContent = $('adSide').textContent = t;
+}
+function watchAd(me, live){
+  let last = 0, still = 0;
+  clearInterval(adTimer); clipLen = 0;
   adTimer = setInterval(() => {
     if (me !== playRun || !ready()) return;
-    const t = player.getCurrentTime() || 0, st = player.getPlayerState();
-    if (Math.abs(t - last) > .05 || ![-1,1,3].includes(st) || !$('playErr').hidden) { last = t; since = Date.now(); showAd(false); }
-    else if (Date.now() - since > 2500) showAd(true);
-  }, 500);
+    const t = player.getCurrentTime() || 0, st = player.getPlayerState(), len = player.getDuration() || 0;
+    still = Math.abs(t - last) > .05 ? 0 : still + 1; last = t;
+    const ad = $('playErr').hidden && ((st === -1 && t > 0) || (!live && clipLen > 0 && len > 0 && clipLen < len - 3 && [-1,1,2,3].includes(st) && t <= clipLen + 1));
+    moving = ad ? still < 3 : st === 1 || st === 3;
+    if (ad || adOn) setPP(moving);
+    showAd(ad, clipLen && clipLen < len - 3 ? Math.ceil(clipLen - t) : 0);
+  }, 300);
 }
 function setPP(playing){
   $('pp').textContent = playing ? 'Anhalten' : 'Abspielen';
@@ -469,7 +542,7 @@ async function openPlayer(v){
   try { await loadYT(); } catch { if (me === playRun) playError(TEXT.offline); return; }
   if (me !== playRun) return;
   player = new YT.Player(f, {events:{
-    onReady: () => { if (me === playRun) watchAd(me); },
+    onReady: () => { if (me === playRun) watchAd(me, v.live); },
     onStateChange: e => { if (me === playRun) setPP(e.data === 1 || e.data === 3); },
     onError: () => { if (me === playRun) playError('Dieses Video lässt sich hier leider nicht abspielen. Bitte auf „Zurück“ tippen und ein anderes wählen.'); }
   }});
@@ -479,8 +552,12 @@ function stopPlayer(){
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 const ready = () => player && player.getPlayerState;
-$('pp').onclick = $('pp2').onclick = () => { if (ready()) [1,3].includes(player.getPlayerState()) ? player.pauseVideo() : player.playVideo(); };
-$('again').onclick = () => { if (ready()) { player.seekTo(0, true); player.playVideo(); } };
+$('pp').onclick = $('pp2').onclick = () => {
+  if (!ready()) return;
+  const run = adOn ? moving : [1,3].includes(player.getPlayerState());
+  run ? player.pauseVideo() : player.playVideo();
+};
+$('again').onclick = () => { if (ready() && !adOn) { player.seekTo(0, true); player.playVideo(); } };
 $('full').onclick = async () => {
   if (!$('stage').requestFullscreen) return;
   try { await $('stage').requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
