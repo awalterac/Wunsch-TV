@@ -5,174 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Wichtig: YouTube braucht die Herkunft der Seite, sonst erscheint Fehler 153 -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#fbdfd2">
 <title>Wunsch-TV</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
 <style>
-:root{--ink:#161616;--soft:#55585c;--bg:#eceef0;--card:#fff;--main:#1b1c1e;--deep:#000;--main-ink:#fff;--sun:#1660cf;--sun-ink:#fff;--hero:#111;--hero-ink:#fff;--bub:#e6e9ec;--line:#c6cace;--bad:#a3161f;--shadow:0 3px 10px rgba(0,0,0,.14)}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+:root{--ink:#42292a;--soft:#76534d;--bg:#fdf4ec;--card:#fff;--main:#b04c45;--deep:#7d3233;--peach:#ffd9c4;--line:#e6cabd;--bad:#96201f;--shadow:0 3px 14px rgba(125,50,51,.12)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:500 22px/1.35 system-ui,Roboto,sans-serif}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:18px;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(#fbdfd2,#fdf4ec 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
-:focus-visible{outline:5px solid var(--sun);outline-offset:3px}
-.view{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-h1{font-size:34px;line-height:1.15;margin:4px 0 16px;overflow-wrap:anywhere}
-h2{font-size:28px;margin:32px 0 14px}
-.big{display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;width:100%;padding:12px 18px;font-size:27px;font-weight:700;background:var(--main);color:var(--main-ink)}
-.big svg,.back svg{width:36px;height:36px;flex:none}
-.sun{background:var(--sun);color:var(--ink)}
-.plain{background:var(--card);color:var(--ink);border:3px solid var(--main)}
-#searchForm input{width:100%;min-height:84px;padding:12px 20px;font-size:28px;border:4px solid var(--main);border-radius:18px;background:#fff;margin-bottom:14px}
-#searchForm input::placeholder{color:#5f6367}
-.row{display:flex;flex-wrap:wrap;gap:14px}
+:focus-visible{outline:4px solid var(--deep);outline-offset:3px}
+.view{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
+h1{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0 16px;overflow-wrap:anywhere}
+h2{font-size:27px;font-weight:800;margin:28px 0 12px}
+
+/* Knöpfe */
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;padding:10px 20px;font-size:25px;border-radius:36px;background:var(--main);color:#fff}
+.plain{background:#fff;color:var(--deep);box-shadow:var(--shadow)}
+#full{background:var(--peach);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 .row>.big{flex:1 1 auto;width:auto;max-width:100%}
 .row>.solo{flex-basis:100%}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.tile{min-height:138px;padding:14px 8px;background:var(--card);border:3px solid var(--line);font-size:23px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere;hyphens:auto}
-.tile span{font-size:50px;line-height:1}
-#recentBtn{margin-top:14px}
-.back{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 26px 10px 18px;font-size:26px;font-weight:700;background:var(--main);color:#fff}
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 12px;padding:10px 16px}
+.bar{position:sticky;top:0;z-index:2;margin:0 0 14px;padding:8px 0;pointer-events:none}
+.back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:66px;padding:0 28px 0 18px;border-radius:33px;font-size:25px;background:#fff;color:var(--deep);box-shadow:var(--shadow)}
+.back svg{width:32px;height:32px}
+
+/* Kacheln */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{min-width:0;padding:8px 6px;border-radius:26px;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.tile span{font-size:40px;line-height:1.1}
+#subs .tile{min-height:112px;font-size:clamp(19px,5.9vw,25px)}
+#all{margin-top:16px}
+
+/* Startseite: 8 Kacheln passen ohne Scrollen, bei mehr wird die Seite länger */
+#homeView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#homeView>*{flex:none}
+#homeView h1{font-size:clamp(20px,7.1vw,34px);text-align:center;margin:0}
+#mic{display:flex;flex-direction:column;align-items:center;justify-content:center;width:124px;height:124px;margin:18px auto 20px;border-radius:50%;background:var(--main);color:#fff;font-size:19px;line-height:1.1;box-shadow:0 0 0 11px rgba(176,76,69,.15)}
+#mic svg{width:54px;height:54px}
+#mic.on{background:var(--deep);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(176,76,69,.2)}}
+@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
+.field{display:flex;align-items:center;height:62px;padding:0 6px 0 22px;border-radius:31px;background:#fff;box-shadow:var(--shadow)}
+.field:focus-within{outline:4px solid var(--main)}
+.field input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-size:23px;padding:0}
+.field input::placeholder{color:#80625c;opacity:1}
+#go{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--peach);color:var(--deep)}
+#go svg{width:30px;height:30px}
+#homeView .tiles{flex:1 0 auto;margin-top:12px;gap:10px;grid-auto-rows:minmax(80px,1fr)}
+#homeView .tile{padding:4px}
+#homeView .tile span{font-size:36px}
+.foot2{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+#recentBtn{flex:1;min-width:0;min-height:48px;padding:4px 8px;font-size:clamp(17px,4.9vw,20px);white-space:nowrap}
+#hold{flex:none;min-height:48px;padding:4px 14px;font-size:14px;border-radius:24px;background:none;color:var(--soft);border:2px solid var(--line);user-select:none;-webkit-user-select:none;white-space:nowrap}
+#hold.on{background:var(--peach);transition:background 1.5s linear}
+@media (max-height:719px){
+  #mic{flex-direction:row;gap:10px;width:100%;height:62px;margin:12px 0 10px;border-radius:31px;font-size:24px;box-shadow:none}#mic svg{width:34px;height:34px}
+}
+@media (max-height:659px){
+  #homeView h1{font-size:22px}#mic{height:54px;margin:8px 0}.field{height:54px}#go{width:44px;height:44px}
+  #homeView .tiles{grid-auto-rows:minmax(72px,1fr);gap:8px;margin-top:8px}#homeView .tile{font-size:19px;gap:0;border-radius:20px}#homeView .tile span{font-size:30px}
+  #recentBtn,#hold{min-height:42px}.foot2{margin-top:8px}
+}
+@media (min-width:560px){.tiles,#homeView .tiles{grid-template-columns:repeat(4,1fr)}#homeView .tile{font-size:clamp(17px,2.5vw,26px)}}
+@media (min-width:560px) and (min-height:720px){#searchForm{width:min(100%,640px);margin:0 auto}#homeView .tiles{margin-top:24px;gap:16px}#homeView .tile{gap:10px}#homeView .tile span{font-size:60px}#mic{width:150px;height:150px;font-size:22px;margin:24px auto 28px}#mic svg{width:66px;height:66px}}
+@media (orientation:landscape) and (max-height:520px){
+  #homeView{display:grid;grid-template-columns:minmax(210px,30%) 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}
+  #homeView h1{font-size:20px}#homeView .tiles{grid-column:2;grid-row:1/4;margin:0}
+  .foot2{flex-direction:column;justify-content:flex-end}#recentBtn{flex:none}#homeView .tile{font-size:clamp(14px,2.1vw,20px)}
+}
+
+/* Ergebnisse */
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.video{display:block;text-align:left;padding:0;background:var(--card);border:3px solid var(--line);overflow:hidden;width:100%}
-.pic{position:relative;aspect-ratio:16/9;background:#cfd3d7}
+.video{display:block;text-align:left;padding:0;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;width:100%}
+.pic{position:relative;aspect-ratio:16/9;background:#f3dcd0}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.dur{position:absolute;right:10px;bottom:10px;background:#000;color:#fff;border-radius:8px;padding:2px 10px;font-size:20px}
-.txt{padding:14px 16px 18px}
-.ttl{font-size:24px;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.chn{color:var(--soft);font-size:20px;margin-top:6px}
-#msg{font-size:26px;padding:26px 20px;background:var(--card);border-radius:18px;border-left:12px solid var(--sun)}
+.dur{position:absolute;right:12px;bottom:12px;background:rgba(66,41,42,.92);color:#fff;border-radius:14px;padding:2px 12px;font-size:19px}
+.txt{padding:14px 18px 18px}
+.ttl{font-size:23px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.chn{color:var(--soft);font-size:19px;margin-top:6px}
+#msg,#playErr,#ad{padding:20px;background:#fff;border-radius:26px;box-shadow:var(--shadow)}
+#msg{font-size:25px}#playErr,#ad{margin:14px 0 0;font-size:21px}
 #more{margin-top:20px}
-#frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+
+/* Player */
+#frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
-#playerView h1{font-size:26px;margin:18px 0}
-#playErr{font-size:25px;margin:18px 0;padding:20px;background:#fff;border-left:12px solid var(--sun);border-radius:18px}
-.foot{margin-top:44px;color:var(--soft);font-size:17px;text-align:center}
-.foot a,.set a{color:var(--main)}
-#hold{background:none;color:var(--soft);font-size:18px;padding:14px 18px;min-height:52px;border:2px solid var(--line);user-select:none;-webkit-user-select:none;margin-top:10px}
-#hold.on{background:var(--sun);color:var(--sun-ink);transition:background 1.5s linear}
-.set{font-size:18px}
-.set label{display:block;font-weight:700;margin:16px 0 6px}
-.set input[type=text],.set input[type=password]{width:100%;min-height:54px;padding:8px 14px;border:2px solid var(--main);border-radius:12px;background:#fff}
-.set code{display:block;padding:12px;background:#fff;border-radius:12px;overflow-wrap:anywhere;margin:8px 0}
-.set ol{padding-left:26px}.set li{margin:8px 0}
-.set .big{font-size:21px;min-height:62px;margin-top:16px}
-.edit{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin:12px 0}
-.edit .check{display:flex;gap:10px;align-items:center;font-weight:500}
-.edit .check input{width:26px;height:26px}
-.edit .two{display:grid;grid-template-columns:76px 1fr;gap:10px}
-#setMsg{font-weight:700;margin-top:14px}
-#setMsg.bad{color:var(--bad)}
-@media (orientation:landscape) and (max-height:560px){#frame{max-height:72vh;width:auto;margin:auto}}
-/* Aussehen */
-.big,.back,.tile,.video{box-shadow:var(--shadow)}
-.big,.back{background:var(--main);color:var(--main-ink)}
-.sun{background:var(--sun);color:var(--sun-ink)}
-.plain{background:#fff;color:var(--ink)}
-#homeView{padding-top:0}
-.hero{margin:0 -16px;padding:calc(20px + env(safe-area-inset-top)) 20px 78px;background:var(--hero);color:var(--hero-ink);border-radius:0 0 34px 34px}
-.brand{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800}
-.brand img{width:68px;height:68px;border-radius:18px;}
-.hero h1{margin:20px 0 0}
-#searchForm{position:relative;margin-top:-56px;padding:16px;background:#fff;border-radius:26px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
-#searchForm input{border-width:3px;background:#fff}
-.tile{border:0;border-radius:24px;min-height:158px;background:#fff}
-.tile span{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:var(--bub);font-size:46px}
-#recentBtn{margin-top:18px}
-.video{border:0;border-radius:24px}
-.dur{background:var(--deep)}
-#frame{border-radius:20px;box-shadow:var(--shadow)}
+#playerView h1{font-size:25px;line-height:1.3;margin:18px 0}
 #side{display:none}
-#ad{margin:14px 0 0;padding:14px 18px;font-size:21px;font-weight:700;background:var(--card);border-left:10px solid var(--sun);border-radius:16px}
-#adSide{color:#fff;font-size:17px;font-weight:700;text-align:center;align-self:center;padding:4px 0}
+#adSide{color:#fff;font-size:17px;text-align:center;align-self:center;padding:4px 0}
 #stage:fullscreen{display:flex;background:#000}
-#stage:fullscreen #frame{flex:1;min-width:0;min-height:0;width:auto;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
+#stage:fullscreen #frame{flex:1;min-width:0;min-height:0;width:auto;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:0}
 #stage:fullscreen #side{display:flex;flex-direction:column;gap:8px;flex:none;width:124px;padding:8px;background:#000}
-#side button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#2a2c2f;color:#fff;font-size:24px;font-weight:700}
-#side #pp2{background:var(--sun);color:var(--sun-ink)}
+#side button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:26px;background:#4f3735;color:#fff;font-size:23px}
+#side #pp2{background:var(--main)}
 #side svg{width:44px;height:44px}
 @media (orientation:portrait){#stage:fullscreen{flex-direction:column}#stage:fullscreen #side{width:100%;height:120px;flex-direction:row}#side button{flex-direction:row}}
-#subs .tile{min-height:118px;font-size:25px}
-#all{margin-top:18px}
-.set textarea{width:100%;font:inherit;font-weight:500;padding:8px 14px;border:2px solid var(--main);border-radius:12px;background:#fff;color:inherit;resize:vertical}
-@media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:700px){.hero{margin:0 calc(50% - 50vw);padding-left:max(20px,calc(50vw - 484px))}}
-/* Startseite: 6 Kacheln passen ohne Scrollen, bei mehr wird die Seite länger */
-#homeView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-#homeView>*{flex:none}
-.hero{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:54px;border-radius:0 0 28px 28px}
-.brand{font-size:18px;font-weight:600;line-height:1.25}
-.brand img{width:58px;height:58px;border-radius:15px;flex:none}
-.brand h1,.hero h1{font-size:clamp(17px,5.5vw,26px);margin:2px 0 0}
-#searchForm{margin-top:-40px;padding:12px;border-radius:22px}
-#searchForm input{min-height:62px;padding:8px 16px;font-size:25px;margin-bottom:10px;border-radius:14px}
-#searchForm .row{flex-wrap:nowrap;gap:10px}
-#searchForm .big{flex:1 1 0;min-width:0;min-height:62px;padding:8px 6px;font-size:clamp(17px,5.6vw,23px);gap:6px;border-radius:14px}
-#searchForm .big svg{width:28px;height:28px}
-#homeView h2{font-size:22px;margin:14px 0 8px}
-#homeView .tiles{flex:1 0 auto;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(88px,1fr);gap:10px}
-#homeView .tile{min-height:0;padding:6px 4px;gap:4px;border-radius:20px;font-size:22px;line-height:1.2}
-#homeView .tile span{width:54px;height:54px;font-size:32px}
-#recentBtn{margin-top:10px;min-height:54px;padding:6px;font-size:22px;border-radius:14px}
-#homeView .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:15px}
-#hold{margin:0;min-height:42px;padding:6px 14px;font-size:15px;border-radius:12px}
-#homeView .foot span,#hold{white-space:nowrap}
-@media (max-height:759px){#homeView h2{height:10px;margin:0;overflow:hidden;color:transparent}#homeView .tiles{grid-auto-rows:minmax(84px,1fr);gap:8px}#recentBtn{margin-top:8px;min-height:48px}#hold{min-height:38px}#homeView .foot{margin-top:6px}}
-@media (max-height:669px){#homeView .tiles{grid-template-columns:repeat(3,1fr);gap:8px}#homeView .tile{font-size:clamp(13px,4.3vw,17px);hyphens:none}#homeView .tile span{width:46px;height:46px;font-size:27px}}
-@media (min-width:560px){#homeView .tiles{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:560px) and (min-height:760px){#homeView .tile{font-size:26px;gap:12px}#homeView .tile span{width:92px;height:92px;font-size:52px}.brand h1,.hero h1{font-size:32px}}
-@media (orientation:landscape) and (max-height:520px){
-  .hero{padding-top:6px;padding-bottom:44px}.brand img{width:44px;height:44px}.brand h1,.hero h1{font-size:22px}#searchForm{padding:8px 12px}#searchForm input,#searchForm .big{min-height:52px}
-  #searchForm{display:flex;gap:10px}#searchForm input{flex:1 1 0;min-width:0;margin:0}#searchForm .row{flex:1 1 0}
-  #homeView .tiles{grid-template-columns:repeat(6,1fr)}#homeView .tile{font-size:clamp(14px,2.2vw,20px)}
-  #recentBtn{min-height:44px;font-size:19px}
-}
+@media (orientation:landscape) and (max-height:560px){#frame{max-height:72vh;width:auto;margin:auto}}
+
+/* Einrichtung */
+.foot{margin-top:36px;color:var(--soft);font-size:16px;text-align:center}
+.foot a{color:var(--deep)}
+.set{font-size:18px}
+.set label{display:block;margin:14px 0 6px}
+.set input[type=text],.set input[type=password],.set textarea{width:100%;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:18px;background:#fff}
+.set textarea{resize:vertical}
+.set .big{font-size:21px;min-height:60px;margin-top:16px}
+.edit{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:6px 16px 16px;margin:14px 0}
+.edit .check{display:flex;gap:10px;align-items:center}
+.edit .check input{width:26px;height:26px;accent-color:var(--main)}
+.edit .two{display:grid;grid-template-columns:76px 1fr;gap:10px}
+.edit .plain{background:#fdf0e8;box-shadow:none}
+#setMsg{margin-top:14px}
+#setMsg.bad{color:var(--bad)}
 </style>
 </head>
 <body>
 
 <main class="view" id="homeView" hidden>
-  <header class="hero">
-    <div class="brand"><img src="logo.svg?v=3" alt=""><div>Wunsch-TV<h1>Was möchtest du sehen?</h1></div></div>
-  </header>
+  <h1>Was möchtest du sehen?</h1>
   <form id="searchForm" role="search">
-    <input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Suche" placeholder="Hier tippen …">
-    <div class="row">
-      <button type="button" class="big sun" id="mic">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>
-        <span id="micText">Sprechen</span></button>
-      <button class="big" id="go">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-        Suchen</button>
-    </div>
+    <button type="button" id="mic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+      <span id="micText">Sprechen</span></button>
+    <div class="field"><input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Suche" placeholder="Hier tippen …">
+      <button id="go" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button></div>
   </form>
-  <h2>Oder hier antippen</h2>
   <div class="tiles" id="tiles"></div>
-  <button class="big plain" id="recentBtn" hidden>Zuletzt angesehen</button>
-  <div class="foot"><span>Videos von YouTube</span><button id="hold">Einrichtung (halten)</button></div>
+  <div class="foot2"><button class="big plain" id="recentBtn" hidden>Zuletzt angesehen</button><button id="hold">Einrichtung</button></div>
 </main>
 
 <main class="view" id="catView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1 id="catTitle"></h1>
   <div class="tiles" id="subs"></div>
   <button class="big" id="all"></button>
 </main>
 
 <main class="view" id="listView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1 id="listTitle"></h1>
   <div id="msg" role="status" hidden></div>
   <div class="list" id="list"></div>
   <button class="big" id="more" hidden>Mehr Videos zeigen</button>
+  <div class="foot">Videos von YouTube</div>
 </main>
 
 <main class="view" id="playerView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <div id="stage"><div id="frame"></div>
     <div id="side"><div id="adSide" hidden>Vielleicht Werbung</div><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
     <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div></div>
@@ -180,14 +166,14 @@ h2{font-size:28px;margin:32px 0 14px}
   <div id="playErr" role="alert" hidden></div>
   <h1 id="playTitle"></h1>
   <div class="row">
-    <button class="big sun" id="pp">Anhalten</button>
+    <button class="big" id="pp">Anhalten</button>
     <button class="big" id="full">Großes Bild</button>
     <button class="big plain solo" id="again">Von vorne</button>
   </div>
 </main>
 
 <main class="view set" id="setView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1>Einrichtung</h1>
   <label for="key">API-Schlüssel</label>
   <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -227,7 +213,17 @@ const DEFAULT_TILES = [
     {name:'Balkon', q:'Balkon bepflanzen'}, {name:'Zimmerpflanzen', q:'Zimmerpflanzen Pflege'}]},
   {icon:'🪑', name:'Gymnastik', q:'Gymnastik für Senioren', subs:[
     {name:'Im Sitzen', q:'Gymnastik für Senioren im Sitzen'}, {name:'Rücken', q:'Rückengymnastik Senioren'},
-    {name:'Gleichgewicht', q:'Gleichgewicht Übungen Senioren'}, {name:'Entspannung', q:'Entspannungsübungen deutsch'}]}
+    {name:'Gleichgewicht', q:'Gleichgewicht Übungen Senioren'}, {name:'Entspannung', q:'Entspannungsübungen deutsch'}]},
+  {icon:'🎬', name:'Filme', q:'Spielfilm deutsch', long:true, subs:[
+    {name:'Alte Klassiker', q:'alter deutscher Spielfilm 50er Jahre'}, {name:'Heimatfilme', q:'Heimatfilm'},
+    {name:'Heinz Rühmann', q:'Heinz Rühmann Film'}, {name:'Heinz Erhardt', q:'Heinz Erhardt Film'},
+    {name:'Romy Schneider', q:'Romy Schneider Film'}, {name:'Peter Alexander', q:'Peter Alexander Film'},
+    {name:'Hans Moser', q:'Hans Moser Film'}, {name:'Western', q:'Western Film deutsch'}]},
+  {icon:'🧩', name:'Rätsel', q:'Rätsel Quiz für Senioren', subs:[
+    {name:'Quiz', q:'Allgemeinwissen Quiz deutsch'}, {name:'Sprichwörter', q:'Sprichwörter ergänzen Quiz'},
+    {name:'Lieder raten', q:'Schlager erraten Quiz'}, {name:'Bilderrätsel', q:'Bilderrätsel deutsch'},
+    {name:'Wörter raten', q:'Wörter raten Rätsel deutsch'}, {name:'Gedächtnis', q:'Gedächtnistraining Senioren'},
+    {name:'Von früher', q:'Quiz 50er 60er 70er Jahre deutsch'}, {name:'Suchbilder', q:'Suchbild Unterschiede finden deutsch'}]}
 ];
 // Früher gespeicherte Standard-Kacheln einmalig umstellen, eigene Kacheln bleiben
 (() => {
@@ -249,6 +245,11 @@ if (store.get('tilesVersion', 1) < 4) {
     ? {...t, subs:[{name:'Katzen', q:'Katzen Doku deutsch'}, ...(t.subs || [])]} : t));
   store.set('tilesVersion', 4);
 }
+if (store.get('tilesVersion', 1) < 5) {
+  const saved = store.get('tiles', null);
+  if (saved) store.set('tiles', [...saved, ...DEFAULT_TILES.filter(d => /^(Filme|Rätsel)$/.test(d.name) && !saved.some(t => t.name === d.name))]);
+  store.set('tilesVersion', 5);
+}
 const tiles = () => store.get('tiles', DEFAULT_TILES);
 const HOUR = 3600e3, PAGE = 6;
 
@@ -263,7 +264,7 @@ function show(s){
   if (s.view === 'home') drawHome();
   if (s.view === 'cat') drawCat(s.tile);
   if (s.view === 'list') {
-    const k = JSON.stringify([s.q, !!s.fresh, !!s.recent]);
+    const k = JSON.stringify([s.q, !!s.fresh, !!s.long, !!s.recent]);
     if (listKey === k && old && old.view === 'player') { scrollTo(0, listScroll); return; }
     listKey = k; openList(s);
   }
@@ -285,7 +286,7 @@ function drawHome(){
     const b = document.createElement('button'); b.className = 'tile';
     const i = document.createElement('span'); i.textContent = t.icon || '▶'; i.setAttribute('aria-hidden','true');
     b.append(i, t.name);
-    b.onclick = () => go(t.subs && t.subs.length ? {view:'cat', tile:t} : {view:'list', q:t.q, title:t.name, fresh:!!t.fresh});
+    b.onclick = () => go(t.subs && t.subs.length ? {view:'cat', tile:t} : {view:'list', q:t.q, title:t.name, fresh:!!t.fresh, long:!!t.long});
     return b;
   }));
   $('recentBtn').hidden = !store.get('recent', []).length;
@@ -294,11 +295,11 @@ function drawCat(t){
   $('catTitle').textContent = t.name;
   $('subs').replaceChildren(...t.subs.map(x => {
     const b = document.createElement('button'); b.className = 'tile'; b.textContent = x.name;
-    b.onclick = () => go({view:'list', q:x.q, title:x.name, fresh:!!t.fresh});
+    b.onclick = () => go({view:'list', q:x.q, title:x.name, fresh:!!t.fresh, long:!!t.long});
     return b;
   }));
-  $('all').textContent = 'Alles aus ' + t.name;
-  $('all').onclick = () => go({view:'list', q:t.q, title:t.name, fresh:!!t.fresh});
+  $('all').textContent = 'Alles anzeigen';
+  $('all').onclick = () => go({view:'list', q:t.q, title:t.name, fresh:!!t.fresh, long:!!t.long});
 }
 $('recentBtn').onclick = () => go({view:'list', recent:true, title:'Zuletzt angesehen'});
 $('searchForm').onsubmit = e => {
@@ -311,12 +312,12 @@ $('searchForm').onsubmit = e => {
 /* ---------- Spracheingabe ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null;
-function stopMic(){ if (rec) { const r = rec; rec = null; r.abort(); } $('micText').textContent = 'Sprechen'; }
-if (!SR) { $('mic').hidden = true; $('go').classList.add('solo'); }
+function stopMic(){ if (rec) { const r = rec; rec = null; r.abort(); } $('micText').textContent = 'Sprechen'; $('mic').classList.remove('on'); }
+if (!SR) { $('mic').hidden = true; }
 else $('mic').onclick = () => {
   if (rec) return stopMic();
   const r = rec = new SR(); r.lang = 'de-DE'; r.interimResults = true;
-  $('micText').textContent = 'Ich höre …';
+  $('micText').textContent = 'Ich höre …'; $('mic').classList.add('on');
   r.onresult = e => {
     if (rec !== r) return;
     $('q').value = [...e.results].map(x => x[0].transcript).join('');
@@ -360,13 +361,14 @@ function length(v){
   const h = Math.floor(v.sec/3600), m = Math.round(v.sec%3600/60);
   return h ? `${h} Std. ${m} Min.` : `${Math.max(1, m)} Min.`;
 }
-async function search(q, fresh){
-  const id = (fresh ? 'neu|' : '') + q.toLowerCase();
+async function search(q, fresh, long){
+  const id = (fresh ? 'neu|' : '') + (long ? 'lang|' : '') + q.toLowerCase();
   const cache = store.get('cache', {}), hit = cache[id];
   if (hit && Date.now() - hit.t < (fresh ? 1 : 24) * HOUR) return hit.v;
   try {
     const p = {part:'snippet', type:'video', q, maxResults:30, videoEmbeddable:'true', videoSyndicated:'true',
       regionCode:'DE', relevanceLanguage:'de', safeSearch:'moderate'};
+    if (long) p.videoDuration = 'long';
     if (fresh) p.publishedAfter = new Date(Date.now() - 48*HOUR).toISOString().slice(0,19)+'Z';
     const found = ((await api('search', p)).items || []).filter(x => x.id && x.id.videoId);
     const info = {};
@@ -399,7 +401,7 @@ async function openList(s){
   if (s.recent) items = store.get('recent', []);
   else {
     say('Einen Moment, ich suche …');
-    try { const v = await search(s.q, s.fresh); if (me !== run) return; items = v; }
+    try { const v = await search(s.q, s.fresh, s.long); if (me !== run) return; items = v; }
     catch (e) { if (me === run) say(TEXT[e.code] || (e.code ? 'Der Google-Schlüssel funktioniert nicht. Bitte in der Einrichtung prüfen.' : TEXT.other)); return; }
   }
   if (!items.length) return say('Dazu habe ich nichts gefunden. Bitte ein anderes Wort versuchen.');
@@ -491,6 +493,8 @@ const hold = $('hold');
 const release = () => { clearTimeout(timer); hold.classList.remove('on'); };
 hold.onpointerdown = () => { hold.classList.add('on'); timer = setTimeout(() => { release(); go({view:'set'}); }, 1500); };
 hold.onpointerup = hold.onpointerleave = hold.onpointercancel = release;
+// Kurzes Antippen zeigt nur, wie es geht
+hold.onclick = () => { hold.textContent = 'Gedrückt halten'; setTimeout(() => { hold.textContent = 'Einrichtung'; }, 2000); };
 hold.oncontextmenu = e => e.preventDefault();
 hold.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go({view:'set'}); } };
 
@@ -500,9 +504,10 @@ function editRow(t = {}){
   <label>Sucht nach<input type="text" class="s"></label>
   <label>Unterkategorien (eine pro Zeile: Name = Suche)<textarea class="u" rows="4"></textarea></label>
   <label class="check"><input type="checkbox" class="f"> Nur Videos der letzten 2 Tage</label>
+  <label class="check"><input type="checkbox" class="g"> Nur lange Videos (über 20 Minuten)</label>
   <button type="button" class="big plain">Entfernen</button>`;
   d.querySelector('.i').value = t.icon || '⭐'; d.querySelector('.n').value = t.name || '';
-  d.querySelector('.s').value = t.q || ''; d.querySelector('.f').checked = !!t.fresh;
+  d.querySelector('.s').value = t.q || ''; d.querySelector('.f').checked = !!t.fresh; d.querySelector('.g').checked = !!t.long;
   d.querySelector('.u').value = (t.subs || []).map(x => x.name === x.q ? x.name : x.name + ' = ' + x.q).join('\n');
   d.querySelector('button').onclick = () => d.remove();
   return d;
@@ -517,9 +522,9 @@ $('save').onclick = async () => {
   const key = $('key').value.trim();
   const ok = store.set('tiles', [...$('edits').children].map(d => {
     const v = c => d.querySelector(c).value.trim();
-    return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked,
+    return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked, long:d.querySelector('.g').checked,
       subs:v('.u').split('\n').map(l => { const [n, ...q] = l.split('='); return {name:n.trim(), q:q.join('=').trim() || n.trim()}; }).filter(x => x.name)};
-  }).filter(t => t.q)) && store.set('tilesVersion', 4) && store.set('key', key);
+  }).filter(t => t.q)) && store.set('tilesVersion', 5) && store.set('key', key);
   if (!ok) return tell('Speichern ist auf diesem Gerät nicht möglich. Ist der private Modus an?', true);
   if (!key) return tell('Kacheln gespeichert. Es fehlt noch der Schlüssel.', true);
   tell('Schlüssel wird geprüft …'); $('save').disabled = true;
