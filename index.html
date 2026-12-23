@@ -20,7 +20,7 @@
 [data-theme=lila]{--g1:#e1d6f5;--bg:#f8f5fd;--card:#ffffff;--ink:#352b4a;--soft:#635a7a;--main:#7555ad;--main-ink:#ffffff;--deep:#573d89;--peach:#e4daf6;--line:#d3c7e8;--bad:#96201f}
 [data-theme=rosa]{--g1:#fbd5e2;--bg:#fef4f8;--card:#ffffff;--ink:#46283a;--soft:#785468;--main:#ad4675;--main-ink:#ffffff;--deep:#83305a;--peach:#fcd6e4;--line:#ecc4d5;--bad:#96201f}
 [data-theme=nacht]{--g1:#2f3860;--bg:#1a1f33;--card:#2c3350;--ink:#f3f0e8;--soft:#c0c4d6;--main:#f0b866;--main-ink:#2a1f0c;--deep:#ffd79a;--peach:#454d70;--line:#4f5880;--bad:#ffb4a8;color-scheme:dark}
-:root{--shadow:0 3px 14px rgba(60,40,40,.13)}
+:root{--w:1000px;--shadow:0 3px 14px rgba(60,40,40,.13)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -29,7 +29,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
 :focus-visible{outline:4px solid var(--deep);outline-offset:3px}
-.view{max-width:1000px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
+.view{max-width:var(--w);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
 h1{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0 16px;overflow-wrap:anywhere}
 h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 
@@ -54,9 +54,10 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 /* Startseite: 8 Kacheln passen ohne Scrollen, bei mehr wird die Seite länger */
 #homeView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 #homeView>*{flex:none}
-.top{display:flex;align-items:center;gap:10px;min-height:50px}
-#homeView h1{flex:1;font-size:clamp(18px,6vw,34px);margin:0}
-#lookBtn{flex:none;width:50px;height:50px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:27px;line-height:1;padding:0}
+.top{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;min-height:56px}
+#homeView h1{grid-column:2;font-size:clamp(18px,6vw,34px);margin:0;text-align:center}
+#lookBtn{grid-column:3;justify-self:end;display:flex;align-items:center;justify-content:center;gap:10px;min-width:56px;height:56px;padding:0;border-radius:28px;background:var(--card);box-shadow:var(--shadow);font-size:30px;line-height:1}
+#lookBtn b{display:none;font-size:22px}
 #mic{display:flex;flex-direction:column;align-items:center;justify-content:center;width:124px;height:124px;margin:18px auto 20px;border-radius:50%;background:var(--main);color:var(--main-ink);font-size:19px;line-height:1.1;box-shadow:0 0 0 11px color-mix(in srgb,var(--main) 16%,transparent)}
 #mic svg{width:54px;height:54px}
 #mic.on{background:var(--deep);animation:pulse 1.4s ease-in-out infinite}
@@ -79,7 +80,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   #mic{flex-direction:row;gap:10px;width:100%;height:62px;margin:12px 0 10px;border-radius:31px;font-size:24px;box-shadow:none}#mic svg{width:34px;height:34px}
 }
 @media (max-height:659px){
-  #lookBtn{width:42px;height:42px;font-size:23px}.top{min-height:42px}#mic{height:54px;margin:8px 0}.field{height:54px}#go{width:44px;height:44px}
+  .top{min-height:50px}#lookBtn{height:50px}#mic{height:54px;margin:8px 0}.field{height:54px}#go{width:44px;height:44px}
   #homeView .tiles{grid-auto-rows:minmax(72px,1fr);gap:8px;margin-top:8px}#homeView .tile{font-size:19px;gap:0;border-radius:20px}#homeView .tile span{font-size:30px}
   #recentBtn,#hold{min-height:42px}.foot2{margin-top:8px}
 }
@@ -107,28 +108,28 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 /* Player: alles auf einer Seite */
 #playerView{display:flex;flex-direction:column;gap:14px;height:100vh;height:100dvh;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #playerView .bar{position:static;margin:0;padding:0;flex:none}
-#stage{position:relative;flex:0 1 calc((min(100vw,1000px) - 36px)*.5625);min-height:120px;container-type:size;display:grid;place-items:center}
+#stage{position:relative;flex:0 1 calc((min(100vw,var(--w)) - 36px)*.5625);min-height:120px;container-type:size;display:grid;place-items:center}
 #frame{width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
-#info{flex:none}
-#playerView h1{font-size:23px;line-height:1.3;margin:0;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#info{flex:none;height:62px;display:flex;align-items:center;justify-content:center}
+#info:has(#playErr:not([hidden])){height:auto}
+#playerView h1{font-size:23px;line-height:1.3;margin:0;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #playErr,#ad{padding:12px 18px;font-size:20px;line-height:1.3;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
 #ad{background:var(--peach);color:var(--ink);text-align:center;font-size:22px}
 #playerView .row{flex:none}
 #side{display:none}
 #stage:fullscreen{background:#000}
 #stage:fullscreen #frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-/* Schwebende Knöpfe: bei Werbung höher, damit „Überspringen“ frei bleibt */
-#stage:fullscreen #side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));transition:bottom .25s}
-#stage:fullscreen #side.ad{bottom:calc(130px + env(safe-area-inset-bottom))}
+/* Schwebende Knöpfe: fest an einer Stelle, knapp über „Überspringen“ */
+#stage:fullscreen #side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(112px + env(safe-area-inset-bottom))}
 #side button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:126px;height:58px;padding:0 16px 0 12px;border-radius:29px;background:rgba(40,28,28,.82);color:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
 #side svg{width:28px;height:28px}
 #adSide{background:rgba(40,28,28,.82);color:#fff;font-size:17px;text-align:center;padding:6px 12px;border-radius:18px}
 @media (max-height:719px){#playerView{gap:10px}#playerView .back{height:54px;font-size:22px}#playerView .big{min-height:58px;font-size:22px}#playerView .row{gap:10px}#playerView h1{font-size:21px}}
-@media (min-width:700px){#playerView .row{flex-wrap:nowrap}#playerView .row>.big{flex:1 1 0}#playerView h1{min-height:1.3em;-webkit-line-clamp:1;text-align:center}}
+@media (min-width:700px){#playerView .row{flex-wrap:nowrap}#playerView .row>.big{flex:1 1 0}#playerView h1{-webkit-line-clamp:1;text-align:center}}
 @media (orientation:landscape) and (max-height:520px){
   #playerView{display:grid;grid-template-columns:1fr minmax(190px,27%);grid-template-rows:auto 1fr auto;gap:8px 14px;max-width:none;padding-top:10px;padding-bottom:10px}
-  #stage{grid-column:1;grid-row:1/4;min-height:0;height:100%}#playerView .bar{grid-column:2}#info{grid-column:2;overflow:hidden}
+  #stage{grid-column:1;grid-row:1/4;min-height:0;height:100%}#playerView .bar{grid-column:2}#info{grid-column:2;overflow:hidden;height:auto;align-items:flex-start}
   #playerView .row{grid-column:2;flex-direction:column;flex-wrap:nowrap;gap:8px}#playerView .row>.big{flex:none;width:100%;min-height:48px;font-size:20px;padding:4px 10px}
   #playerView .back{height:48px;font-size:20px}#playerView h1{font-size:16px;-webkit-line-clamp:2;text-align:left}#ad,#playErr{font-size:16px;padding:8px 10px}
 }
@@ -154,12 +155,46 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 .edit .plain{background:var(--bg);box-shadow:none}
 #setMsg{margin-top:14px}
 #setMsg.bad{color:var(--bad)}
+
+/* Tablet */
+@media (min-width:700px) and (min-height:521px){
+  :root{--w:1200px}
+  .view{padding-left:28px;padding-right:28px}
+  body{font-size:25px}h1{font-size:42px}
+  .top{grid-template-columns:170px 1fr 170px;min-height:68px}
+  #homeView h1{font-size:clamp(30px,4.4vw,46px)}
+  #lookBtn{min-width:166px;height:68px;border-radius:34px;font-size:34px}#lookBtn b{display:inline;font-size:25px}
+  .field{height:74px;border-radius:37px;padding-left:30px}.field input{font-size:29px}#go{width:62px;height:62px}#go svg{width:36px;height:36px}
+  #homeView .tiles{gap:16px;margin-top:20px}
+  #homeView .tile{font-size:clamp(22px,2.7vw,32px);gap:8px}#homeView .tile span{font-size:clamp(46px,7.5vh,78px)}
+  #recentBtn{min-height:64px;font-size:26px}#hold{min-height:64px;font-size:18px;padding:4px 22px;border-radius:32px}
+  .back{height:78px;border-radius:39px;font-size:30px;padding:0 36px 0 22px}.back svg{width:38px;height:38px}
+  #subs .tile,#looks .tile{min-height:150px;font-size:28px;border-radius:32px}#looks i b{width:44px;height:44px}
+  .big{min-height:84px;border-radius:42px;font-size:30px}
+  .list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}.ttl{font-size:27px}.chn{font-size:22px}.dur{font-size:23px}
+  #playerView h1{font-size:28px}#playerView .back{height:70px;font-size:28px}#playerView .big{min-height:78px;font-size:29px}
+  #ad,#playErr{font-size:27px;padding:10px 32px}
+  #side button{height:68px;min-width:158px;border-radius:34px;font-size:25px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
+  .set{font-size:20px}.set .big{min-height:66px;font-size:24px}
+}
+@media (min-width:560px) and (orientation:portrait){
+  #homeView .tiles,#subs,#looks{grid-template-columns:1fr 1fr}#homeView .tile{font-size:clamp(24px,4.2vw,34px)}
+}
+@media (min-width:700px) and (orientation:portrait){.top{grid-template-columns:160px 1fr 160px}#lookBtn{min-width:156px}#homeView h1{font-size:3.7vw}}
+/* Tablet quer mit wenig Höhe: Sprechen und Tippen nebeneinander */
+@media (min-width:700px) and (min-height:521px) and (max-height:779px){
+  #homeView #searchForm{display:flex;gap:16px;width:100%;margin-top:14px}
+  #homeView #mic{flex-direction:row;gap:12px;flex:0 0 32%;width:auto;height:74px;margin:0;border-radius:37px;font-size:29px;box-shadow:var(--shadow)}#homeView #mic svg{width:40px;height:40px}
+  .field{flex:1}
+  #playerView{gap:10px}#playerView .back{height:58px}#playerView .big{min-height:66px}#info{height:54px}
+}
+@media (orientation:landscape) and (max-height:520px){.top{grid-template-columns:1fr auto}#homeView h1{grid-column:1;text-align:left}#lookBtn{grid-column:2}}
 </style>
 </head>
 <body>
 
 <main class="view" id="homeView" hidden>
-  <div class="top"><h1>Was möchtest du sehen?</h1><button id="lookBtn" aria-label="Farben ändern">🎨</button></div>
+  <div class="top"><h1>Was möchtest du sehen?</h1><button id="lookBtn" aria-label="Farben ändern"><span aria-hidden="true">🎨</span><b>Farben</b></button></div>
   <form id="searchForm" role="search">
     <button type="button" id="mic">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
@@ -496,32 +531,42 @@ function loadYT(){
   });
 }
 function playError(t){ $('playErr').textContent = t; $('playErr').hidden = !t; $('playTitle').hidden = !!t; }
-// Bei Werbung meldet der Player den Zustand -1, obwohl die Zeit läuft. progressState nennt die Länge des Werbespots.
-let adTimer = 0, adOn = false, moving = false, clipLen = 0;
+// Bei Werbung meldet der Player den Zustand -1, obwohl die Zeit läuft. progressState nennt Stand und Länge
+// des laufenden Spots gemeinsam. Wie viele Spots kommen, verrät YouTube nicht, darum zählen wir mit.
+let adTimer = 0, adOn = false, moving = false, live = false, adNo = 0, clip = null;
 addEventListener('message', e => {
   if (e.origin !== 'https://www.youtube.com' || !player || e.source !== $('frame').firstElementChild?.contentWindow) return;
-  try { const p = JSON.parse(e.data).info?.progressState; if (p && p.duration) clipLen = p.duration; } catch {}
+  let p; try { p = JSON.parse(e.data).info?.progressState; } catch {}
+  if (!p || !(p.duration > 0)) return;
+  if (adOn && clip && p.current < clip.at - 2) adNo++;
+  if (!clip || Math.abs(p.current - clip.at) > .02) moved = Date.now();
+  clip = {at:p.current, len:p.duration};
+  checkAd();
 });
-function showAd(on, left){
+let moved = 0;
+function checkAd(){
+  if (!ready() || !clip) return;
+  const st = player.getPlayerState(), len = player.getDuration() || 0;
+  const other = !live && len > 0 && clip.len < len - 3;
+  const on = $('playErr').hidden && (st === -1 ? clip.at > 0 || adOn : other && st !== 0 && st !== 5);
+  if (on) { if (!adOn) adNo = 1; moving = Date.now() - moved < 900; setPP(moving); }
+  else if (adOn) setPP(st === 1 || st === 3);
+  if (!on && !adOn) return;
   adOn = on;
-  $('ad').hidden = $('adSide').hidden = !on; $('side').classList.toggle('ad', on);
+  $('ad').hidden = $('adSide').hidden = !on;
   $('playTitle').hidden = on || !$('playErr').hidden;
-  if (!on) return;
-  const t = left > 0 ? `Werbung, noch ${left} Sek.` : 'Werbung';
-  $('ad').textContent = $('adSide').textContent = t;
+  if (on) {
+    const t = `${adNo > 1 ? adNo + '. ' : ''}Werbung, noch ${Math.max(0, Math.floor(clip.len - clip.at))} Sek.`;
+    if ($('ad').textContent !== t) $('ad').textContent = $('adSide').textContent = t;
+  }
 }
-function watchAd(me, live){
-  let last = 0, still = 0;
-  clearInterval(adTimer); clipLen = 0;
-  adTimer = setInterval(() => {
-    if (me !== playRun || !ready()) return;
-    const t = player.getCurrentTime() || 0, st = player.getPlayerState(), len = player.getDuration() || 0;
-    still = Math.abs(t - last) > .05 ? 0 : still + 1; last = t;
-    const ad = $('playErr').hidden && ((st === -1 && t > 0) || (!live && clipLen > 0 && len > 0 && clipLen < len - 3 && [-1,1,2,3].includes(st) && t <= clipLen + 1));
-    moving = ad ? still < 3 : st === 1 || st === 3;
-    if (ad || adOn) setPP(moving);
-    showAd(ad, clipLen && clipLen < len - 3 ? Math.ceil(clipLen - t) : 0);
-  }, 300);
+function resetAd(){
+  clearInterval(adTimer); adOn = moving = false; adNo = 0; clip = null;
+  $('ad').hidden = $('adSide').hidden = true;
+}
+function watchAd(me, isLive){
+  resetAd(); live = !!isLive;
+  adTimer = setInterval(() => { if (me === playRun) checkAd(); }, 300);
 }
 function setPP(playing){
   $('pp').textContent = playing ? 'Anhalten' : 'Abspielen';
@@ -548,7 +593,7 @@ async function openPlayer(v){
   }});
 }
 function stopPlayer(){
-  playRun++; player = null; clearInterval(adTimer); showAd(false); $('frame').replaceChildren();
+  playRun++; player = null; resetAd(); $('frame').replaceChildren();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 const ready = () => player && player.getPlayerState;
