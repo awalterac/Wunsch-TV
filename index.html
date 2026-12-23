@@ -25,7 +25,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--g1),var(--bg) 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
-button,input,textarea{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
 :focus-visible{outline:4px solid var(--deep);outline-offset:3px}
@@ -89,7 +89,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 @media (min-width:560px) and (min-height:720px){#searchForm{width:min(100%,640px);margin:0 auto}#homeView .tiles{margin-top:24px;gap:16px}#homeView .tile{gap:10px}#homeView .tile span{font-size:60px}#mic{width:150px;height:150px;font-size:22px;margin:24px auto 28px}#mic svg{width:66px;height:66px}}
 @media (orientation:landscape) and (max-height:520px){
   #homeView{display:grid;grid-template-columns:minmax(210px,30%) 1fr;grid-template-rows:auto auto 1fr;column-gap:16px}
-  #homeView h1{font-size:18px}#homeView .tiles{grid-column:2;grid-row:1/4;margin:0}
+  .top{grid-template-columns:1fr auto}#homeView h1{grid-column:1;font-size:18px;text-align:left}#lookBtn{grid-column:2}#homeView .tiles{grid-column:2;grid-row:1/4;margin:0}
   .foot2{flex-direction:column;justify-content:flex-end}#recentBtn{flex:none}#homeView .tile{font-size:clamp(14px,2.1vw,20px)}
 }
 
@@ -102,8 +102,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 .txt{padding:14px 18px 18px}
 .ttl{font-size:23px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .chn{color:var(--soft);font-size:19px;margin-top:6px}
-#msg,#playErr,#ad{padding:20px;background:var(--card);border-radius:26px;box-shadow:var(--shadow)}
-#msg{font-size:25px}#playErr,#ad{margin:14px 0 0;font-size:21px}
+#msg{padding:20px;background:var(--card);border-radius:26px;box-shadow:var(--shadow);font-size:25px}
 #more{margin-top:20px}
 
 /* Player: alles auf einer Seite */
@@ -115,7 +114,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #info{flex:none;height:62px;display:flex;align-items:center;justify-content:center}
 #info:has(#playErr:not([hidden])){height:auto}
 #playerView h1{font-size:23px;line-height:1.3;margin:0;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#playErr,#ad{padding:12px 18px;font-size:20px;line-height:1.3;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+#playErr,#ad{margin-top:14px;padding:12px 18px;font-size:20px;line-height:1.3;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
 #ad{background:var(--peach);color:var(--ink);text-align:center;font-size:22px}
 #playerView .row{flex:none}
 #side{display:none}
@@ -178,8 +177,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 .opts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0}
 .opts label{display:flex;align-items:center;gap:10px;min-height:44px}
 .opts input{width:24px;height:24px;accent-color:var(--main)}
-.acts{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
-.acts .del{background:none;color:var(--bad)}
+.btn.del{background:none;color:var(--bad)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:16px;padding:10px 12px 10px 22px;border-radius:18px;background:#33262a;color:#fff;font-size:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #toast button{height:44px;padding:0 16px;border-radius:12px;background:#ffd9c4;color:#42292a}
 @media (max-width:559px){.sethead{gap:8px}#saved{font-size:13px;white-space:nowrap}.sethead .btn{padding:0 12px}.sub{grid-template-columns:1fr 1fr 32px 32px 32px;gap:2px}.sub .btn.icon{width:32px}.head2{grid-template-columns:64px 1fr}.head2>:last-child{grid-column:1/-1}.set input[type=text]{padding:0 10px}}
@@ -218,10 +216,10 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   .field{flex:1}
   #playerView{gap:10px}:root{--back:60px;--backf:27px}#playerView .big{min-height:66px}#info{height:54px}
 }
-@media (orientation:landscape) and (max-height:520px){.top{grid-template-columns:1fr auto}#homeView h1{grid-column:1;text-align:left}#lookBtn{grid-column:2}}
 </style>
 </head>
 <body>
+<svg hidden><symbol id="iBack" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <main class="view" id="homeView" hidden>
   <div class="top"><h1>Was möchtest du sehen?</h1><button id="lookBtn" aria-label="Farben ändern"><span aria-hidden="true">🎨</span><b>Farben</b></button></div>
@@ -237,14 +235,14 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 </main>
 
 <main class="view" id="catView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
   <h1 id="catTitle"></h1>
   <div class="tiles" id="subs"></div>
-  <button class="big" id="all"></button>
+  <button class="big" id="all">Alles anzeigen</button>
 </main>
 
 <main class="view" id="listView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
   <h1 id="listTitle"></h1>
   <div id="msg" role="status" hidden></div>
   <div class="list" id="list"></div>
@@ -253,7 +251,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 </main>
 
 <main class="view" id="playerView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
   <div id="stage"><div id="frame"></div>
     <div id="side"><div id="adSide" hidden></div><span class="brk"></span><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
     <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div></div>
@@ -268,13 +266,13 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 </main>
 
 <main class="view" id="lookView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
   <h1>Welche Farbe gefällt dir?</h1>
   <div class="tiles" id="looks"></div>
 </main>
 
 <main class="view set" id="setView" hidden>
-  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
   <h1>Einrichtung</h1>
   <details class="card" id="keyBox"><summary><span class="ic">🔑</span><b>Google-Schlüssel</b><small id="keyState"></small></summary>
     <div class="body"><div class="keyrow"><input type="password" id="key" aria-label="API-Schlüssel" placeholder="API-Schlüssel einfügen" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -296,6 +294,7 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(P+k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v){ try { localStorage.setItem(P+k, JSON.stringify(v)); return true; } catch { return false; } }
 };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const DEFAULT_TILES = [
   {icon:'🎶', name:'Musik', q:'Musik Konzert deutsch', subs:[
     {name:'Egerländer', q:'Egerländer Musikanten'}, {name:'André Rieu', q:'André Rieu'},
@@ -327,42 +326,38 @@ const DEFAULT_TILES = [
     {name:'Wörter raten', q:'Wörter raten Rätsel deutsch'}, {name:'Gedächtnis', q:'Gedächtnistraining Senioren'},
     {name:'Von früher', q:'Quiz 50er 60er 70er Jahre deutsch'}, {name:'Suchbilder', q:'Suchbild Unterschiede finden deutsch'}]}
 ];
-// Früher gespeicherte Standard-Kacheln einmalig umstellen, eigene Kacheln bleiben
+// Kategorien aus älteren App-Versionen einmalig anpassen, eigene bleiben erhalten
+const VERSION = 5;
 (() => {
-  const saved = store.get('tiles', null);
-  if (!saved || store.get('tilesVersion', 1) >= 2) return;
-  const old = {'Volksmusik|Volksmusik':0, 'Nachrichten|tagesschau':1, 'Kochen|einfache Rezepte kochen':2,
-    'Natur|Tierdokumentation deutsch':3, 'Garten|Gartentipps':4, 'Gymnastik|Gymnastik für Senioren im Sitzen':5};
-  store.set('tiles', saved.map(t => DEFAULT_TILES[old[t.name+'|'+t.q]] || t));
-  store.set('tilesVersion', 2);
+  const v = store.get('tilesVersion', 1);
+  let t = store.get('tiles', null);
+  if (v >= VERSION) return;
+  if (t) {
+    const old = {'Volksmusik|Volksmusik':0, 'Nachrichten|tagesschau':1, 'Kochen|einfache Rezepte kochen':2,
+      'Natur|Tierdokumentation deutsch':3, 'Garten|Gartentipps':4, 'Gymnastik|Gymnastik für Senioren im Sitzen':5};
+    if (v < 2) t = t.map(x => DEFAULT_TILES[old[x.name+'|'+x.q]] || x);
+    if (v < 3) t = t.map(x => x.icon === '🦊' && x.name === 'Natur' ? {...x, icon:'🐱'} : x);
+    if (v < 4) t = t.map(x => x.name === 'Natur' && !(x.subs || []).some(y => /katze/i.test(y.name))
+      ? {...x, subs:[{name:'Katzen', q:'Katzen Doku deutsch'}, ...(x.subs || [])]} : x);
+    t = [...t, ...DEFAULT_TILES.filter(d => /^(Filme|Rätsel)$/.test(d.name) && !t.some(x => x.name === d.name))];
+    store.set('tiles', t);
+  }
+  store.set('tilesVersion', VERSION);
 })();
-if (store.get('tilesVersion', 1) < 3) {
-  const saved = store.get('tiles', null);
-  if (saved) store.set('tiles', saved.map(t => t.icon === '🦊' && t.name === 'Natur' ? {...t, icon:'🐱'} : t));
-  store.set('tilesVersion', 3);
-}
-if (store.get('tilesVersion', 1) < 4) {
-  const saved = store.get('tiles', null);
-  if (saved) store.set('tiles', saved.map(t => t.name === 'Natur' && !(t.subs || []).some(x => /katze/i.test(x.name))
-    ? {...t, subs:[{name:'Katzen', q:'Katzen Doku deutsch'}, ...(t.subs || [])]} : t));
-  store.set('tilesVersion', 4);
-}
-if (store.get('tilesVersion', 1) < 5) {
-  const saved = store.get('tiles', null);
-  if (saved) store.set('tiles', [...saved, ...DEFAULT_TILES.filter(d => /^(Filme|Rätsel)$/.test(d.name) && !saved.some(t => t.name === d.name))]);
-  store.set('tilesVersion', 5);
-}
 const tiles = () => store.get('tiles', DEFAULT_TILES);
 const HOUR = 3600e3, PAGE = 6;
 
 /* ---------- Ansichten und Zurück-Taste ---------- */
-let current = null, listKey = null, listScroll = 0;
+history.scrollRestoration = 'manual'; // die App merkt sich die Stelle in der Liste selbst
+let current = null, listKey = null, listScroll = 0, shownAt = 0;
+// Nach einem Seitenwechsel kurz nichts annehmen, sonst trifft Doppeltippen schon die nächste Seite
+addEventListener('click', e => { if (e.isTrusted && Date.now() - shownAt < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 function show(s){
   if (current && current.view === 'list') listScroll = scrollY;
   if (current && current.view === 'player') stopPlayer();
   hideToast();
   stopMic();
-  const old = current; current = s;
+  const old = current; current = s; shownAt = Date.now();
   for (const v of ['home','cat','list','player','look','set']) $(v+'View').hidden = v !== s.view;
   if (s.view === 'home') drawHome();
   if (s.view === 'cat') drawCat(s.tile);
@@ -381,7 +376,7 @@ function go(s){
   history[current && current.view === 'cat' ? 'replaceState' : 'pushState'](s, ''); show(s);
 }
 addEventListener('popstate', e => show(e.state || {view:'home'}));
-document.querySelectorAll('.back').forEach(b => b.onclick = () => history.back());
+document.querySelectorAll('.back').forEach(b => b.onclick = () => { shownAt = Date.now(); history.back(); });
 
 /* ---------- Farben ---------- */
 const LOOKS = {rot:'Warmes Rot', blau:'Himmelblau', meer:'Meeresbrise', gruen:'Frühlingswiese',
@@ -395,7 +390,7 @@ function setLook(k){
 function drawLooks(){
   const now = document.documentElement.dataset.theme;
   $('looks').replaceChildren(...Object.entries(LOOKS).map(([k, name]) => {
-    const b = document.createElement('button'); b.className = 'tile'; b.dataset.theme = k; b.setAttribute('aria-pressed', k === now);
+    const b = el('button', 'tile'); b.dataset.theme = k; b.setAttribute('aria-pressed', k === now);
     b.innerHTML = '<i aria-hidden="true"><b style="background:var(--main)"></b><b style="background:var(--peach)"></b><b style="background:var(--card)"></b></i>' + (k === now ? '<em aria-hidden="true">✓</em>' : '');
     b.append(name);
     b.onclick = () => { store.set('theme', setLook(k)); drawLooks(); };
@@ -409,8 +404,7 @@ setLook(store.get('theme', 'rot'));
 function drawHome(){
   $('q').value = '';
   $('tiles').replaceChildren(...tiles().map(t => {
-    const b = document.createElement('button'); b.className = 'tile';
-    const i = document.createElement('span'); i.textContent = t.icon || '▶'; i.setAttribute('aria-hidden','true');
+    const b = el('button', 'tile'), i = el('span', '', t.icon || '⭐'); i.setAttribute('aria-hidden','true');
     b.append(i, t.name);
     b.onclick = () => go(t.subs && t.subs.length ? {view:'cat', tile:t} : {view:'list', q:t.q, title:t.name, fresh:!!t.fresh, long:!!t.long});
     return b;
@@ -420,11 +414,10 @@ function drawHome(){
 function drawCat(t){
   $('catTitle').textContent = t.name;
   $('subs').replaceChildren(...t.subs.map(x => {
-    const b = document.createElement('button'); b.className = 'tile'; b.textContent = x.name;
+    const b = el('button', 'tile', x.name);
     b.onclick = () => go({view:'list', q:x.q, title:x.name, fresh:!!t.fresh, long:!!t.long});
     return b;
   }));
-  $('all').textContent = 'Alles anzeigen';
   $('all').onclick = () => go({view:'list', q:t.q, title:t.name, fresh:!!t.fresh, long:!!t.long});
 }
 $('recentBtn').onclick = () => go({view:'list', recent:true, title:'Zuletzt angesehen'});
@@ -443,7 +436,7 @@ if (!SR) { $('mic').hidden = true; }
 else $('mic').onclick = () => {
   if (rec) return stopMic();
   const r = rec = new SR(); r.lang = 'de-DE'; r.interimResults = true;
-  $('micText').textContent = 'Ich höre …'; $('mic').classList.add('on');
+  $('q').value = ''; $('micText').textContent = 'Ich höre …'; $('mic').classList.add('on');
   r.onresult = e => {
     if (rec !== r) return;
     $('q').value = [...e.results].map(x => x[0].transcript).join('');
@@ -453,13 +446,16 @@ else $('mic').onclick = () => {
     if (rec !== r) return;
     stopMic();
     if (e.error === 'not-allowed') alert('Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen freigeben.');
+    else if (e.error === 'network') alert(TEXT.offline);
   };
-  r.onend = () => { if (rec === r) stopMic(); };
+  // Manche Geräte beenden die Aufnahme, ohne das Ergebnis als fertig zu melden
+  r.onend = () => { if (rec !== r) return; stopMic(); if ($('q').value.trim()) $('searchForm').requestSubmit(); };
   try { r.start(); } catch { stopMic(); }
 };
 
 /* ---------- YouTube-Suche ---------- */
 async function api(path, params, key = store.get('key','')){
+  if (!key) throw {code:'key'};
   const u = new URL(API+path);
   u.search = new URLSearchParams({...params, key});
   let r;
@@ -484,8 +480,8 @@ function seconds(iso){
 function length(v){
   if (v.live) return 'Live';
   if (!v.sec) return '';
-  const h = Math.floor(v.sec/3600), m = Math.round(v.sec%3600/60);
-  return h ? `${h} Std. ${m} Min.` : `${Math.max(1, m)} Min.`;
+  const min = Math.max(1, Math.round(v.sec/60)), h = Math.floor(min/60);
+  return h ? `${h} Std.${min%60 ? ` ${min%60} Min.` : ''}` : `${min} Min.`;
 }
 async function search(q, fresh, long){
   const id = (fresh ? 'neu|' : '') + (long ? 'lang|' : '') + q.toLowerCase();
@@ -498,8 +494,10 @@ async function search(q, fresh, long){
     if (fresh) p.publishedAfter = new Date(Date.now() - 48*HOUR).toISOString().slice(0,19)+'Z';
     const found = ((await api('search', p)).items || []).filter(x => x.id && x.id.videoId);
     const info = {};
+    let complete = true;
     if (found.length) {
-      const d = await api('videos', {part:'contentDetails', id: found.map(x => x.id.videoId).join(',')}).catch(() => ({}));
+      const d = await api('videos', {part:'contentDetails', id: found.map(x => x.id.videoId).join(',')})
+        .catch(() => { complete = false; return {}; });
       for (const x of d.items || []) info[x.id] = seconds(x.contentDetails.duration);
     }
     const v = found.map(x => ({
@@ -508,15 +506,16 @@ async function search(q, fresh, long){
       live: x.snippet.liveBroadcastContent === 'live', up: x.snippet.liveBroadcastContent === 'upcoming',
       sec: info[x.id.videoId] || 0
     })).filter(v => !v.up && (v.live || !v.sec || v.sec > 70)); // sehr kurze Clips (Shorts) weglassen
-    cache[id] = {t: Date.now(), v};
-    const keep = Object.entries(cache).sort((a,b) => b[1].t - a[1].t).slice(0, 30);
-    store.set('cache', Object.fromEntries(keep));
+    if (complete) { // ohne Längen nicht merken, sonst blieben Shorts einen Tag lang drin
+      cache[id] = {t: Date.now(), v};
+      store.set('cache', Object.fromEntries(Object.entries(cache).sort((a,b) => b[1].t - a[1].t).slice(0, 30)));
+    }
     return v;
   } catch (e) { if (hit) return hit.v; throw e; }
 }
 const TEXT = {
   offline:'Keine Verbindung zum Internet. Bitte WLAN prüfen und noch einmal versuchen.',
-  quota:'Für heute sind alle Suchen aufgebraucht. Ab morgen 9 Uhr geht es wieder.',
+  quota:'Die Suchen für heute sind aufgebraucht. Morgens um 9 Uhr geht es wieder.',
   other:'Das hat leider nicht geklappt. Bitte später noch einmal versuchen.'
 };
 let run = 0, items = [], shown = 0;
@@ -536,15 +535,10 @@ async function openList(s){
 function say(t){ $('msg').textContent = t; $('msg').hidden = !t; }
 function addPage(){
   $('list').append(...items.slice(shown, shown+PAGE).map(v => {
-    const b = document.createElement('button'); b.className = 'video';
-    const pic = document.createElement('div'); pic.className = 'pic';
+    const b = el('button', 'video'), pic = el('div', 'pic'), txt = el('div', 'txt'), len = length(v);
     if (v.img) { const i = new Image(); i.src = v.img; i.alt = ''; i.loading = 'lazy'; pic.append(i); }
-    const len = length(v);
-    if (len) { const d = document.createElement('div'); d.className = 'dur'; d.textContent = len; pic.append(d); }
-    const x = document.createElement('div'); x.className = 'txt';
-    const t = document.createElement('div'); t.className = 'ttl'; t.textContent = v.title;
-    const c = document.createElement('div'); c.className = 'chn'; c.textContent = v.ch;
-    x.append(t, c); b.append(pic, x);
+    if (len) pic.append(el('div', 'dur', len));
+    txt.append(el('div', 'ttl', v.title), el('div', 'chn', v.ch)); b.append(pic, txt);
     b.onclick = () => go({view:'player', video:v});
     return b;
   }));
@@ -565,7 +559,7 @@ function loadYT(){
 function playError(t){ $('playErr').textContent = t; $('playErr').hidden = !t; $('playTitle').hidden = !!t; }
 // Bei Werbung meldet der Player den Zustand -1, obwohl die Zeit läuft. progressState nennt Stand und Länge
 // des laufenden Spots gemeinsam. Wie viele Spots kommen, verrät YouTube nicht, darum zählen wir mit.
-let adTimer = 0, adOn = false, moving = false, live = false, adNo = 0, clip = null;
+let adTimer = 0, adOn = false, moving = false, live = false, adNo = 0, clip = null, moved = 0;
 addEventListener('message', e => {
   if (e.origin !== 'https://www.youtube.com' || !player || e.source !== $('frame').firstElementChild?.contentWindow) return;
   let p; try { p = JSON.parse(e.data).info?.progressState; } catch {}
@@ -575,7 +569,6 @@ addEventListener('message', e => {
   clip = {at:p.current, len:p.duration};
   checkAd();
 });
-let moved = 0;
 function checkAd(){
   if (!ready() || !clip) return;
   const st = player.getPlayerState(), len = player.getDuration() || 0;
@@ -603,12 +596,12 @@ function watchAd(me, isLive){
 function setPP(playing){
   $('pp').textContent = playing ? 'Anhalten' : 'Abspielen';
   $('pp2').querySelector('span').textContent = playing ? 'Pause' : 'Weiter';
-  $('ppIcon').setAttribute('d', playing ? 'M6 4h4.5v16H6zM13.500 4H18v16h-4.500z' : 'M7 4l13 8-13 8z');
+  $('ppIcon').setAttribute('d', playing ? 'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z' : 'M7 4l13 8-13 8z');
 }
 async function openPlayer(v){
   const me = ++playRun;
   $('playTitle').textContent = v.title; playError(''); setPP(false);
-  store.set('recent', [v, ...store.get('recent', []).filter(x => x.id !== v.id)].slice(0, 18));
+  store.set('recent', [{...v, live:false}, ...store.get('recent', []).filter(x => x.id !== v.id)].slice(0, 18));
   const f = document.createElement('iframe');
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
@@ -621,25 +614,29 @@ async function openPlayer(v){
   player = new YT.Player(f, {events:{
     onReady: () => { if (me === playRun) watchAd(me, v.live); },
     onStateChange: e => { if (me === playRun) setPP(e.data === 1 || e.data === 3); },
-    onError: () => { if (me === playRun) playError('Dieses Video lässt sich hier leider nicht abspielen. Bitte auf „Zurück“ tippen und ein anderes wählen.'); }
+    onError: () => {
+      if (me !== playRun) return;
+      leaveFull(); // im großen Bild wäre die Meldung nicht zu sehen
+      playError('Dieses Video lässt sich hier leider nicht abspielen. Bitte auf „Zurück“ tippen und ein anderes wählen.');
+    }
   }});
 }
 function stopPlayer(){
-  playRun++; player = null; resetAd(); $('frame').replaceChildren();
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  playRun++; player = null; resetAd(); $('frame').replaceChildren(); leaveFull();
 }
+function leaveFull(){ if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
 const ready = () => player && player.getPlayerState;
 $('pp').onclick = $('pp2').onclick = () => {
   if (!ready()) return;
-  const run = adOn ? moving : [1,3].includes(player.getPlayerState());
-  run ? player.pauseVideo() : player.playVideo();
+  const playing = adOn ? moving : [1,3].includes(player.getPlayerState());
+  playing ? player.pauseVideo() : player.playVideo();
 };
 $('again').onclick = () => { if (ready() && !adOn) { player.seekTo(0, true); player.playVideo(); } };
 $('full').onclick = async () => {
   if (!$('stage').requestFullscreen) return;
   try { await $('stage').requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
 };
-$('small').onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+$('small').onclick = leaveFull;
 
 /* ---------- Einrichtung ---------- */
 let timer = 0;
@@ -654,7 +651,6 @@ hold.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go({view:'s
 
 const EMOJI = '🎶 📰 🍲 🐱 🐶 🐦 🌷 🌳 🏔️ 🌊 🪑 🎬 🧩 📺 🎭 ⚽ 🚂 ✈️ 🚗 🏰 📖 🧶 🔨 🎨 ⛪ 🩺 💻 ⭐'.split(' ');
 let cfg = [], openAt = -1;
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const btn = (cls, text, label, fn) => { const b = el('button', 'btn ' + cls, text); if (label) { b.setAttribute('aria-label', label); b.title = label; } b.onclick = fn; return b; };
 // Leeres Suchfeld heißt: Es wird nach dem Namen gesucht
 function field(o, key, label, hint, after){
@@ -666,7 +662,12 @@ function field(o, key, label, hint, after){
 let savedTimer = 0;
 function saveCfg(){
   const neat = x => { const name = (x.name || '').trim(), q = (x.q || '').trim(); return {...x, name:name || q, q:q || name}; };
-  const ok = store.set('tiles', cfg.map(neat).filter(t => t.q).map(t => ({...t, icon:t.icon || '⭐', subs:(t.subs || []).map(neat).filter(x => x.q)}))) && store.set('tilesVersion', 5);
+  const all = cfg.map(t => {
+    const x = neat(t); x.icon = t.icon || '⭐'; x.subs = (t.subs || []).map(neat).filter(y => y.q);
+    if (!x.q && x.subs.length) { x.name = 'Ohne Name'; x.q = x.subs[0].q; } // Name gelöscht: Unterkategorien nicht verlieren
+    return x;
+  }).filter(x => x.q);
+  const ok = store.set('tiles', all) && store.set('tilesVersion', VERSION);
   $('saved').textContent = ok ? '✓ Gespeichert' : 'Speichern nicht möglich';
   clearTimeout(savedTimer); if (ok) savedTimer = setTimeout(() => { $('saved').textContent = ''; }, 2000);
 }
@@ -713,12 +714,12 @@ function drawCfg(){
         const l = el('label'), c = el('input'); c.type = 'checkbox'; c.checked = !!t[key]; c.onchange = () => { t[key] = c.checked; saveCfg(); };
         l.append(c, label); opts.append(l);
       }
-      const acts = el('div', 'acts');
-      acts.append(btn('', '+ Unterkategorie', '', () => { t.subs.push({name:'', q:''}); drawCfg(); const f = $('edits').children[i].querySelectorAll('.sub:not(.h)'); f[f.length-1].querySelector('input').focus(); }),
-        btn('del', 'Kategorie löschen', '', () => undoable(`„${t.name || 'Kategorie'}“ gelöscht`, () => { cfg.splice(i, 1); openAt = -1; })));
-      body.replaceChildren(h, emo, sh, ...rows, acts, opts);
-      body.append(opts, acts);
-      const add = acts.firstElementChild; body.insertBefore(add, opts);
+      const add = btn('', '+ Unterkategorie', '', () => {
+        t.subs.push({name:'', q:''}); drawCfg();
+        [...$('edits').children[i].querySelectorAll('.sub:not(.h)')].pop().querySelector('input').focus();
+      });
+      const del = btn('del', 'Kategorie löschen', '', () => undoable(`„${t.name || 'Kategorie'}“ gelöscht`, () => { cfg.splice(i, 1); openAt = -1; }));
+      body.replaceChildren(h, emo, sh, ...rows, add, opts, del);
     };
     if (d.open) fill();
     d.ontoggle = () => {
