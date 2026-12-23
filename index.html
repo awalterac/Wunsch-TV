@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Wichtig: YouTube braucht die Herkunft der Seite, sonst erscheint Fehler 153 -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0b4f55">
+<meta name="theme-color" content="#2b2159">
 <title>Wunsch-TV</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-:root{--ink:#10262a;--soft:#44595d;--bg:#eef3f3;--card:#fff;--main:#0b4f55;--main-ink:#fff;--sun:#ffc845;--line:#b9c8ca;--bad:#8f1d1d}
+:root{--ink:#211a42;--soft:#574f78;--bg:#f6f3ff;--card:#fff;--main:#43349a;--deep:#2b2159;--main-ink:#fff;--sun:#ffb938;--line:#d5cdf0;--bad:#a01c2c;--shadow:0 6px 18px rgba(43,33,89,.13)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 22px/1.35 system-ui,Roboto,sans-serif}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:500 22px/1.35 system-ui,Roboto,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:18px;touch-action:manipulation}
 button:active{transform:scale(.98)}
@@ -27,7 +27,7 @@ h2{font-size:28px;margin:32px 0 14px}
 .sun{background:var(--sun);color:var(--ink)}
 .plain{background:var(--card);color:var(--ink);border:3px solid var(--main)}
 #searchForm input{width:100%;min-height:84px;padding:12px 20px;font-size:28px;border:4px solid var(--main);border-radius:18px;background:#fff;margin-bottom:14px}
-#searchForm input::placeholder{color:#5b6d70}
+#searchForm input::placeholder{color:#6b6390}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .row>.big{flex:1 1 auto;width:auto;max-width:100%}
 .row>.solo{flex-basis:100%}
@@ -39,7 +39,7 @@ h2{font-size:28px;margin:32px 0 14px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px 12px;padding:10px 16px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
 .video{display:block;text-align:left;padding:0;background:var(--card);border:3px solid var(--line);overflow:hidden;width:100%}
-.pic{position:relative;aspect-ratio:16/9;background:#c9d5d6}
+.pic{position:relative;aspect-ratio:16/9;background:#d9d2f2}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .dur{position:absolute;right:10px;bottom:10px;background:#000;color:#fff;border-radius:8px;padding:2px 10px;font-size:20px}
 .txt{padding:14px 16px 18px}
@@ -68,12 +68,38 @@ h2{font-size:28px;margin:32px 0 14px}
 #setMsg{font-weight:700;margin-top:14px}
 #setMsg.bad{color:var(--bad)}
 @media (orientation:landscape) and (max-height:560px){#frame{max-height:72vh;width:auto;margin:auto}}
+/* Aussehen */
+.big,.back,.tile,.video{box-shadow:var(--shadow)}
+.big,.back{background:linear-gradient(#5442b4,#3b2d8a)}
+.sun{background:linear-gradient(#ffcb62,#ffb02a)}
+.plain{background:#fff}
+#homeView{padding-top:0}
+.hero{margin:0 -16px;padding:calc(20px + env(safe-area-inset-top)) 20px 78px;background:linear-gradient(135deg,#5a46b5,#2b2159);color:#fff;border-radius:0 0 34px 34px}
+.brand{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800}
+.brand img{width:68px;height:68px;border-radius:18px;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.hero h1{margin:20px 0 0}
+#searchForm{position:relative;margin-top:-56px;padding:16px;background:#fff;border-radius:26px;box-shadow:0 10px 28px rgba(43,33,89,.2)}
+#searchForm input{border-width:3px;background:#faf8ff}
+.tile{border:0;border-radius:24px;min-height:158px;background:var(--c)}
+.tile span{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:#fff;font-size:46px}
+.tile:nth-child(6n+1){--c:#ffd3c2}.tile:nth-child(6n+2){--c:#c6e0ff}.tile:nth-child(6n+3){--c:#ffe28f}
+.tile:nth-child(6n+4){--c:#c4ebc6}.tile:nth-child(6n+5){--c:#ffcbe0}.tile:nth-child(6n+6){--c:#d9ceff}
+#recentBtn{margin-top:18px}
+.video{border:0;border-radius:24px}
+.dur{background:var(--deep)}
+#frame{border-radius:20px;box-shadow:var(--shadow)}
+#frame iframe:fullscreen{border-radius:0}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:700px){.hero{margin:0 calc(50% - 50vw);padding-left:max(20px,calc(50vw - 484px))}}
 </style>
 </head>
 <body>
 
 <main class="view" id="homeView" hidden>
-  <h1>Was möchten Sie sehen?</h1>
+  <header class="hero">
+    <div class="brand"><img src="logo.svg" alt="">Wunsch-TV</div>
+    <h1>Was möchten Sie sehen?</h1>
+  </header>
   <form id="searchForm" role="search">
     <input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Suche" placeholder="Hier tippen …">
     <div class="row">
