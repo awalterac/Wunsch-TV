@@ -20,7 +20,7 @@
 [data-theme=lila]{--g1:#e1d6f5;--bg:#f8f5fd;--card:#ffffff;--ink:#352b4a;--soft:#635a7a;--main:#7555ad;--main-ink:#ffffff;--deep:#573d89;--peach:#e4daf6;--line:#d3c7e8;--bad:#96201f}
 [data-theme=rosa]{--g1:#fbd5e2;--bg:#fef4f8;--card:#ffffff;--ink:#46283a;--soft:#785468;--main:#ad4675;--main-ink:#ffffff;--deep:#83305a;--peach:#fcd6e4;--line:#ecc4d5;--bad:#96201f}
 [data-theme=nacht]{--g1:#2f3860;--bg:#1a1f33;--card:#2c3350;--ink:#f3f0e8;--soft:#c0c4d6;--main:#f0b866;--main-ink:#2a1f0c;--deep:#ffd79a;--peach:#454d70;--line:#4f5880;--bad:#ffb4a8;color-scheme:dark}
-:root{--w:1000px;--shadow:0 3px 14px rgba(60,40,40,.13)}
+:root{--w:1000px;--back:66px;--backf:25px;--shadow:0 3px 14px rgba(60,40,40,.13)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -40,8 +40,9 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .row>.big{flex:1 1 auto;width:auto;max-width:100%}
 .row>.solo{flex-basis:100%}
-.bar{position:sticky;top:0;z-index:2;margin:0 0 14px;padding:8px 0;pointer-events:none}
-.back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:66px;padding:0 28px 0 18px;border-radius:33px;font-size:25px;background:var(--card);color:var(--deep);box-shadow:var(--shadow)}
+.view:not(#homeView){padding-top:0}
+.bar{position:sticky;top:0;z-index:2;margin:0 0 10px;padding:calc(14px + env(safe-area-inset-top)) 0 6px;pointer-events:none}
+.back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:var(--back);padding:0 28px 0 18px;border-radius:40px;font-size:var(--backf);background:var(--card);color:var(--deep);box-shadow:var(--shadow)}
 .back svg{width:32px;height:32px}
 
 /* Kacheln */
@@ -106,8 +107,8 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #more{margin-top:20px}
 
 /* Player: alles auf einer Seite */
-#playerView{display:flex;flex-direction:column;gap:14px;height:100vh;height:100dvh;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-#playerView .bar{position:static;margin:0;padding:0;flex:none}
+#playerView{display:flex;flex-direction:column;gap:14px;height:100vh;height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#playerView .bar{position:static;margin:0;padding-bottom:0;flex:none}
 #stage{position:relative;flex:0 1 calc((min(100vw,var(--w)) - 36px)*.5625);min-height:120px;container-type:size;display:grid;place-items:center}
 #frame{width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
@@ -120,18 +121,20 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #side{display:none}
 #stage:fullscreen{background:#000}
 #stage:fullscreen #frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-/* Schwebende Knöpfe: fest an einer Stelle, knapp über „Überspringen“ */
-#stage:fullscreen #side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(112px + env(safe-area-inset-bottom))}
-#side button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:126px;height:58px;padding:0 16px 0 12px;border-radius:29px;background:rgba(40,28,28,.82);color:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
+/* Schwebende Knöpfe: nebeneinander unten rechts, Werbehinweis darüber */
+#stage:fullscreen #side{display:flex;flex-wrap:wrap;justify-content:flex-end;width:min(420px,90vw);pointer-events:none;gap:10px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+#side button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-width:126px;height:58px;padding:0 16px 0 12px;border-radius:29px;background:rgba(40,28,28,.82);color:#fff;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
 #side svg{width:28px;height:28px}
-#adSide{background:rgba(40,28,28,.82);color:#fff;font-size:17px;text-align:center;padding:6px 12px;border-radius:18px}
-@media (max-height:719px){#playerView{gap:10px}#playerView .back{height:54px;font-size:22px}#playerView .big{min-height:58px;font-size:22px}#playerView .row{gap:10px}#playerView h1{font-size:21px}}
+#adSide{margin-left:auto;background:rgba(40,28,28,.82);color:#fff;font-size:17px;text-align:center;padding:6px 12px;border-radius:18px}
+#side .brk{flex-basis:100%;height:0;margin-bottom:-10px}
+@media (max-height:719px){#playerView{gap:10px}:root{--back:56px;--backf:22px}#playerView .big{min-height:58px;font-size:22px}#playerView .row{gap:10px}#playerView h1{font-size:21px}}
 @media (min-width:700px){#playerView .row{flex-wrap:nowrap}#playerView .row>.big{flex:1 1 0}#playerView h1{-webkit-line-clamp:1;text-align:center}}
 @media (orientation:landscape) and (max-height:520px){
-  #playerView{display:grid;grid-template-columns:1fr minmax(190px,27%);grid-template-rows:auto 1fr auto;gap:8px 14px;max-width:none;padding-top:10px;padding-bottom:10px}
-  #stage{grid-column:1;grid-row:1/4;min-height:0;height:100%}#playerView .bar{grid-column:2}#info{grid-column:2;overflow:hidden;height:auto;align-items:flex-start}
+  :root{--back:48px;--backf:20px}
+  #playerView{display:grid;grid-template-columns:1fr minmax(190px,27%);grid-template-rows:auto 1fr auto;gap:8px 14px;max-width:none;padding-bottom:10px}
+  #stage{grid-column:1;grid-row:1/4;min-height:0;height:auto;margin-top:10px}#playerView .bar{grid-column:2}#info{grid-column:2;overflow:hidden;height:auto;align-items:flex-start}
   #playerView .row{grid-column:2;flex-direction:column;flex-wrap:nowrap;gap:8px}#playerView .row>.big{flex:none;width:100%;min-height:48px;font-size:20px;padding:4px 10px}
-  #playerView .back{height:48px;font-size:20px}#playerView h1{font-size:16px;-webkit-line-clamp:2;text-align:left}#ad,#playErr{font-size:16px;padding:8px 10px}
+  #playerView h1{font-size:16px;-webkit-line-clamp:2;text-align:left}#ad,#playErr{font-size:16px;padding:8px 10px}
 }
 
 /* Farbauswahl */
@@ -158,7 +161,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 
 /* Tablet */
 @media (min-width:700px) and (min-height:521px){
-  :root{--w:1200px}
+  :root{--w:1200px;--back:72px;--backf:29px}
   .view{padding-left:28px;padding-right:28px}
   body{font-size:25px}h1{font-size:42px}
   .top{grid-template-columns:170px 1fr 170px;min-height:68px}
@@ -168,11 +171,11 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   #homeView .tiles{gap:16px;margin-top:20px}
   #homeView .tile{font-size:clamp(22px,2.7vw,32px);gap:8px}#homeView .tile span{font-size:clamp(46px,7.5vh,78px)}
   #recentBtn{min-height:64px;font-size:26px}#hold{min-height:64px;font-size:18px;padding:4px 22px;border-radius:32px}
-  .back{height:78px;border-radius:39px;font-size:30px;padding:0 36px 0 22px}.back svg{width:38px;height:38px}
+  .back{padding:0 36px 0 22px}.back svg{width:38px;height:38px}
   #subs .tile,#looks .tile{min-height:150px;font-size:28px;border-radius:32px}#looks i b{width:44px;height:44px}
   .big{min-height:84px;border-radius:42px;font-size:30px}
   .list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}.ttl{font-size:27px}.chn{font-size:22px}.dur{font-size:23px}
-  #playerView h1{font-size:28px}#playerView .back{height:70px;font-size:28px}#playerView .big{min-height:78px;font-size:29px}
+  #playerView h1{font-size:28px}#playerView .big{min-height:78px;font-size:29px}
   #ad,#playErr{font-size:27px;padding:10px 32px}
   #side button{height:68px;min-width:158px;border-radius:34px;font-size:25px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
   .set{font-size:20px}.set .big{min-height:66px;font-size:24px}
@@ -187,7 +190,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   #homeView #searchForm{display:flex;gap:16px;width:100%;margin-top:14px}
   #homeView #mic{flex-direction:row;gap:12px;flex:0 0 32%;width:auto;height:74px;margin:0;border-radius:37px;font-size:29px;box-shadow:var(--shadow)}#homeView #mic svg{width:40px;height:40px}
   .field{flex:1}
-  #playerView{gap:10px}#playerView .back{height:58px}#playerView .big{min-height:66px}#info{height:54px}
+  #playerView{gap:10px}:root{--back:60px;--backf:27px}#playerView .big{min-height:66px}#info{height:54px}
 }
 @media (orientation:landscape) and (max-height:520px){.top{grid-template-columns:1fr auto}#homeView h1{grid-column:1;text-align:left}#lookBtn{grid-column:2}}
 </style>
@@ -226,7 +229,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button></div>
   <div id="stage"><div id="frame"></div>
-    <div id="side"><div id="adSide" hidden></div><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
+    <div id="side"><div id="adSide" hidden></div><span class="brk"></span><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
     <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div></div>
   <div id="info"><div id="ad" role="status" hidden></div>
   <div id="playErr" role="alert" hidden></div>
