@@ -86,7 +86,15 @@ h2{font-size:28px;margin:32px 0 14px}
 .video{border:0;border-radius:24px}
 .dur{background:var(--deep)}
 #frame{border-radius:20px;box-shadow:var(--shadow)}
-#frame iframe:fullscreen{border-radius:0}
+#small{display:none}
+#stage:fullscreen{display:flex;background:#000}
+#stage:fullscreen #frame{flex:1;min-width:0;min-height:0;width:auto;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
+#stage:fullscreen #small{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:none;width:116px;border-radius:0;background:#1b1c1e;color:#fff;font-size:24px;font-weight:700}
+#small svg{width:44px;height:44px}
+@media (orientation:portrait){#stage:fullscreen{flex-direction:column}#stage:fullscreen #small{width:100%;height:110px;flex-direction:row}}
+#subs .tile{min-height:118px;font-size:25px}
+#all{margin-top:18px}
+.set textarea{width:100%;font:inherit;font-weight:500;padding:8px 14px;border:2px solid var(--main);border-radius:12px;background:#fff;color:inherit;resize:vertical}
 @media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:700px){.hero{margin:0 calc(50% - 50vw);padding-left:max(20px,calc(50vw - 484px))}}
 </style>
@@ -96,7 +104,7 @@ h2{font-size:28px;margin:32px 0 14px}
 <main class="view" id="homeView" hidden>
   <header class="hero">
     <div class="brand"><img src="logo.svg?v=3" alt="">Wunsch-TV</div>
-    <h1>Was möchten Sie sehen?</h1>
+    <h1>Was möchtest du sehen?</h1>
   </header>
   <form id="searchForm" role="search">
     <input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Suche" placeholder="Hier tippen …">
@@ -115,6 +123,13 @@ h2{font-size:28px;margin:32px 0 14px}
   <div class="foot">Videos von YouTube<br><button id="hold">Einrichtung: 2 Sekunden gedrückt halten</button></div>
 </main>
 
+<main class="view" id="catView" hidden>
+  <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
+  <h1 id="catTitle"></h1>
+  <div class="tiles" id="subs"></div>
+  <button class="big" id="all"></button>
+</main>
+
 <main class="view" id="listView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1 id="listTitle"></h1>
@@ -125,7 +140,8 @@ h2{font-size:28px;margin:32px 0 14px}
 
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
-  <div id="frame"></div>
+  <div id="stage"><div id="frame"></div>
+    <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
   <div id="playErr" role="alert" hidden></div>
   <h1 id="playTitle"></h1>
   <div class="row">
@@ -138,16 +154,9 @@ h2{font-size:28px;margin:32px 0 14px}
 <main class="view set" id="setView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
   <h1>Einrichtung</h1>
-  <h2>1. Google-Schlüssel</h2>
-  <ol>
-    <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 aktivieren</a> (vorher ein Projekt anlegen)</li>
-    <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">API-Schlüssel erstellen</a></li>
-    <li>API-Einschränkung: nur „YouTube Data API v3“. Anwendungseinschränkung: „Websites“ mit dieser Adresse:<code id="origin"></code></li>
-  </ol>
   <label for="key">API-Schlüssel</label>
   <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <p>Er wird nur auf diesem Gerät gespeichert.</p>
-  <h2>2. Kacheln</h2>
+  <h2>Kacheln</h2>
   <div id="edits"></div>
   <button class="big plain" id="addTile">Kachel hinzufügen</button>
   <button class="big" id="save">Speichern und prüfen</button>
@@ -165,13 +174,35 @@ const store = {
   set(k, v){ try { localStorage.setItem(P+k, JSON.stringify(v)); return true; } catch { return false; } }
 };
 const DEFAULT_TILES = [
-  {icon:'🎶', name:'Volksmusik', q:'Volksmusik'},
-  {icon:'📰', name:'Nachrichten', q:'tagesschau', fresh:true},
-  {icon:'🍲', name:'Kochen', q:'einfache Rezepte kochen'},
-  {icon:'🦊', name:'Natur', q:'Tierdokumentation deutsch'},
-  {icon:'🌷', name:'Garten', q:'Gartentipps'},
-  {icon:'🪑', name:'Gymnastik', q:'Gymnastik für Senioren im Sitzen'}
+  {icon:'🎶', name:'Musik', q:'Musik Konzert deutsch', subs:[
+    {name:'Egerländer', q:'Egerländer Musikanten'}, {name:'André Rieu', q:'André Rieu'},
+    {name:'Volksmusik', q:'Volksmusik'}, {name:'Schlager', q:'Schlager Hits'},
+    {name:'Blasmusik', q:'Blasmusik'}, {name:'Klassik', q:'klassische Musik Konzert'}]},
+  {icon:'📰', name:'Nachrichten', q:'Nachrichten deutsch', fresh:true, subs:[
+    {name:'Tagesschau', q:'tagesschau'}, {name:'ZDF heute', q:'ZDFheute Nachrichten'},
+    {name:'Wetter', q:'Wettervorhersage Deutschland'}, {name:'Sport', q:'Sportschau'}]},
+  {icon:'🍲', name:'Kochen', q:'einfache Rezepte kochen', subs:[
+    {name:'Hausmannskost', q:'Hausmannskost Rezept'}, {name:'Suppen', q:'Suppe kochen Rezept'},
+    {name:'Kuchen', q:'Kuchen backen Rezept'}, {name:'Schnelle Gerichte', q:'schnelle einfache Gerichte'}]},
+  {icon:'🦊', name:'Natur', q:'Naturdokumentation deutsch', subs:[
+    {name:'Tiere', q:'Tierdokumentation deutsch'}, {name:'Vögel', q:'heimische Vögel Doku'},
+    {name:'Berge', q:'Alpen Doku deutsch'}, {name:'Meer', q:'Ozean Doku deutsch'}]},
+  {icon:'🌷', name:'Garten', q:'Gartentipps', subs:[
+    {name:'Blumen', q:'Blumen im Garten pflegen'}, {name:'Gemüse', q:'Gemüse anbauen Garten'},
+    {name:'Balkon', q:'Balkon bepflanzen'}, {name:'Zimmerpflanzen', q:'Zimmerpflanzen Pflege'}]},
+  {icon:'🪑', name:'Gymnastik', q:'Gymnastik für Senioren', subs:[
+    {name:'Im Sitzen', q:'Gymnastik für Senioren im Sitzen'}, {name:'Rücken', q:'Rückengymnastik Senioren'},
+    {name:'Gleichgewicht', q:'Gleichgewicht Übungen Senioren'}, {name:'Entspannung', q:'Entspannungsübungen deutsch'}]}
 ];
+// Früher gespeicherte Standard-Kacheln einmalig umstellen, eigene Kacheln bleiben
+(() => {
+  const saved = store.get('tiles', null);
+  if (!saved || store.get('tilesVersion', 1) >= 2) return;
+  const old = {'Volksmusik|Volksmusik':0, 'Nachrichten|tagesschau':1, 'Kochen|einfache Rezepte kochen':2,
+    'Natur|Tierdokumentation deutsch':3, 'Garten|Gartentipps':4, 'Gymnastik|Gymnastik für Senioren im Sitzen':5};
+  store.set('tiles', saved.map(t => DEFAULT_TILES[old[t.name+'|'+t.q]] || t));
+  store.set('tilesVersion', 2);
+})();
 const tiles = () => store.get('tiles', DEFAULT_TILES);
 const HOUR = 3600e3, PAGE = 6;
 
@@ -182,8 +213,9 @@ function show(s){
   if (current && current.view === 'player') stopPlayer();
   stopMic();
   const old = current; current = s;
-  for (const v of ['home','list','player','set']) $(v+'View').hidden = v !== s.view;
+  for (const v of ['home','cat','list','player','set']) $(v+'View').hidden = v !== s.view;
   if (s.view === 'home') drawHome();
+  if (s.view === 'cat') drawCat(s.tile);
   if (s.view === 'list') {
     const k = JSON.stringify([s.q, !!s.fresh, !!s.recent]);
     if (listKey === k && old && old.view === 'player') { scrollTo(0, listScroll); return; }
@@ -204,10 +236,20 @@ function drawHome(){
     const b = document.createElement('button'); b.className = 'tile';
     const i = document.createElement('span'); i.textContent = t.icon || '▶'; i.setAttribute('aria-hidden','true');
     b.append(i, t.name);
-    b.onclick = () => go({view:'list', q:t.q, title:t.name, fresh:!!t.fresh});
+    b.onclick = () => go(t.subs && t.subs.length ? {view:'cat', tile:t} : {view:'list', q:t.q, title:t.name, fresh:!!t.fresh});
     return b;
   }));
   $('recentBtn').hidden = !store.get('recent', []).length;
+}
+function drawCat(t){
+  $('catTitle').textContent = t.name;
+  $('subs').replaceChildren(...t.subs.map(x => {
+    const b = document.createElement('button'); b.className = 'tile'; b.textContent = x.name;
+    b.onclick = () => go({view:'list', q:x.q, title:x.name, fresh:!!t.fresh});
+    return b;
+  }));
+  $('all').textContent = 'Alles aus ' + t.name;
+  $('all').onclick = () => go({view:'list', q:t.q, title:t.name, fresh:!!t.fresh});
 }
 $('recentBtn').onclick = () => go({view:'list', recent:true, title:'Zuletzt angesehen'});
 $('searchForm').onsubmit = e => {
@@ -370,9 +412,10 @@ const ready = () => player && player.getPlayerState;
 $('pp').onclick = () => { if (ready()) [1,3].includes(player.getPlayerState()) ? player.pauseVideo() : player.playVideo(); };
 $('again').onclick = () => { if (ready()) { player.seekTo(0, true); player.playVideo(); } };
 $('full').onclick = async () => {
-  const f = $('frame').firstElementChild; if (!f || !f.requestFullscreen) return;
-  try { await f.requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
+  if (!$('stage').requestFullscreen) return;
+  try { await $('stage').requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
 };
+$('small').onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
 
 /* ---------- Einrichtung ---------- */
 let timer = 0;
@@ -387,15 +430,16 @@ function editRow(t = {}){
   const d = document.createElement('div'); d.className = 'edit';
   d.innerHTML = `<div class="two"><label>Bild<input type="text" class="i"></label><label>Name<input type="text" class="n"></label></div>
   <label>Sucht nach<input type="text" class="s"></label>
+  <label>Unterkategorien (eine pro Zeile: Name = Suche)<textarea class="u" rows="4"></textarea></label>
   <label class="check"><input type="checkbox" class="f"> Nur Videos der letzten 2 Tage</label>
   <button type="button" class="big plain">Entfernen</button>`;
   d.querySelector('.i').value = t.icon || '⭐'; d.querySelector('.n').value = t.name || '';
   d.querySelector('.s').value = t.q || ''; d.querySelector('.f').checked = !!t.fresh;
+  d.querySelector('.u').value = (t.subs || []).map(x => x.name === x.q ? x.name : x.name + ' = ' + x.q).join('\n');
   d.querySelector('button').onclick = () => d.remove();
   return d;
 }
 function drawSettings(){
-  $('origin').textContent = location.origin + '/*';
   $('key').value = store.get('key', ''); $('setMsg').textContent = '';
   $('edits').replaceChildren(...tiles().map(editRow));
 }
@@ -405,15 +449,16 @@ $('save').onclick = async () => {
   const key = $('key').value.trim();
   const ok = store.set('tiles', [...$('edits').children].map(d => {
     const v = c => d.querySelector(c).value.trim();
-    return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked};
-  }).filter(t => t.q)) && store.set('key', key);
+    return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked,
+      subs:v('.u').split('\n').map(l => { const [n, ...q] = l.split('='); return {name:n.trim(), q:q.join('=').trim() || n.trim()}; }).filter(x => x.name)};
+  }).filter(t => t.q)) && store.set('tilesVersion', 2) && store.set('key', key);
   if (!ok) return tell('Speichern ist auf diesem Gerät nicht möglich. Ist der private Modus an?', true);
   if (!key) return tell('Kacheln gespeichert. Es fehlt noch der Schlüssel.', true);
   tell('Schlüssel wird geprüft …'); $('save').disabled = true;
   try { await api('videos', {part:'id', id:'jNQXAC9IVRw'}, key); tell('✓ Alles gespeichert, der Schlüssel funktioniert.'); }
   catch (e) {
     tell(({offline:TEXT.offline, quota:'Der Schlüssel stimmt, aber das Tageslimit ist erreicht.',
-      referrer:'Google lehnt diese Internetadresse ab. Bitte beim Schlüssel genau die Adresse von oben eintragen.',
+      referrer:'Google lehnt diese Internetadresse ab. Beim Schlüssel muss stehen: ' + location.origin + '/*',
       disabled:'Die „YouTube Data API v3“ ist für diesen Schlüssel nicht aktiviert oder nicht erlaubt.',
       key:'Der Schlüssel ist ungültig. Bitte noch einmal kopieren.'})[e.code] || 'Fehler: ' + (e.info || 'unbekannt'), true);
   } finally { $('save').disabled = false; }
