@@ -87,6 +87,8 @@ h2{font-size:28px;margin:32px 0 14px}
 .dur{background:var(--deep)}
 #frame{border-radius:20px;box-shadow:var(--shadow)}
 #side{display:none}
+#ad{margin:14px 0 0;padding:14px 18px;font-size:21px;font-weight:700;background:var(--card);border-left:10px solid var(--sun);border-radius:16px}
+#adSide{color:#fff;font-size:17px;font-weight:700;text-align:center;align-self:center;padding:4px 0}
 #stage:fullscreen{display:flex;background:#000}
 #stage:fullscreen #frame{flex:1;min-width:0;min-height:0;width:auto;height:100%;max-height:none;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
 #stage:fullscreen #side{display:flex;flex-direction:column;gap:8px;flex:none;width:124px;padding:8px;background:#000}
@@ -172,8 +174,9 @@ h2{font-size:28px;margin:32px 0 14px}
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div>
   <div id="stage"><div id="frame"></div>
-    <div id="side"><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
+    <div id="side"><div id="adSide" hidden>Vielleicht Werbung</div><button id="pp2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ppIcon" d=""/></svg><span></span></button>
     <button id="small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</button></div></div>
+  <div id="ad" role="status" hidden>Das Video läuft gleich weiter. Vielleicht kommt gerade Werbung.</div>
   <div id="playErr" role="alert" hidden></div>
   <h1 id="playTitle"></h1>
   <div class="row">
@@ -217,7 +220,7 @@ const DEFAULT_TILES = [
     {name:'Hausmannskost', q:'Hausmannskost Rezept'}, {name:'Suppen', q:'Suppe kochen Rezept'},
     {name:'Kuchen', q:'Kuchen backen Rezept'}, {name:'Schnelle Gerichte', q:'schnelle einfache Gerichte'}]},
   {icon:'🐱', name:'Natur', q:'Naturdokumentation deutsch', subs:[
-    {name:'Tiere', q:'Tierdokumentation deutsch'}, {name:'Vögel', q:'heimische Vögel Doku'},
+    {name:'Katzen', q:'Katzen Doku deutsch'}, {name:'Tiere', q:'Tierdokumentation deutsch'}, {name:'Vögel', q:'heimische Vögel Doku'},
     {name:'Berge', q:'Alpen Doku deutsch'}, {name:'Meer', q:'Ozean Doku deutsch'}]},
   {icon:'🌷', name:'Garten', q:'Gartentipps', subs:[
     {name:'Blumen', q:'Blumen im Garten pflegen'}, {name:'Gemüse', q:'Gemüse anbauen Garten'},
@@ -239,6 +242,12 @@ if (store.get('tilesVersion', 1) < 3) {
   const saved = store.get('tiles', null);
   if (saved) store.set('tiles', saved.map(t => t.icon === '🦊' && t.name === 'Natur' ? {...t, icon:'🐱'} : t));
   store.set('tilesVersion', 3);
+}
+if (store.get('tilesVersion', 1) < 4) {
+  const saved = store.get('tiles', null);
+  if (saved) store.set('tiles', saved.map(t => t.name === 'Natur' && !(t.subs || []).some(x => /katze/i.test(x.name))
+    ? {...t, subs:[{name:'Katzen', q:'Katzen Doku deutsch'}, ...(t.subs || [])]} : t));
+  store.set('tilesVersion', 4);
 }
 const tiles = () => store.get('tiles', DEFAULT_TILES);
 const HOUR = 3600e3, PAGE = 6;
@@ -262,7 +271,10 @@ function show(s){
   if (s.view === 'set') drawSettings();
   scrollTo(0, 0);
 }
-function go(s){ history.pushState(s, ''); show(s); }
+// Ergebnisse ersetzen die Unterkategorien im Verlauf: „Zurück“ führt so direkt zur Startseite
+function go(s){
+  history[current && current.view === 'cat' ? 'replaceState' : 'pushState'](s, ''); show(s);
+}
 addEventListener('popstate', e => show(e.state || {view:'home'}));
 document.querySelectorAll('.back').forEach(b => b.onclick = () => history.back());
 
@@ -423,6 +435,19 @@ function loadYT(){
   });
 }
 function playError(t){ $('playErr').textContent = t; $('playErr').hidden = !t; }
+// YouTube meldet Werbung nicht. Hinweis zeigen, wenn das Video laufen soll, die Zeit aber stehen bleibt.
+let adTimer = 0;
+function showAd(on){ $('ad').hidden = $('adSide').hidden = !on; }
+function watchAd(me){
+  let last = -1, since = Date.now();
+  clearInterval(adTimer);
+  adTimer = setInterval(() => {
+    if (me !== playRun || !ready()) return;
+    const t = player.getCurrentTime() || 0, st = player.getPlayerState();
+    if (Math.abs(t - last) > .05 || ![-1,1,3].includes(st) || !$('playErr').hidden) { last = t; since = Date.now(); showAd(false); }
+    else if (Date.now() - since > 2500) showAd(true);
+  }, 500);
+}
 function setPP(playing){
   $('pp').textContent = playing ? 'Anhalten' : 'Abspielen';
   $('pp2').querySelector('span').textContent = playing ? 'Pause' : 'Weiter';
@@ -442,12 +467,13 @@ async function openPlayer(v){
   try { await loadYT(); } catch { if (me === playRun) playError(TEXT.offline); return; }
   if (me !== playRun) return;
   player = new YT.Player(f, {events:{
+    onReady: () => { if (me === playRun) watchAd(me); },
     onStateChange: e => { if (me === playRun) setPP(e.data === 1 || e.data === 3); },
     onError: () => { if (me === playRun) playError('Dieses Video lässt sich hier leider nicht abspielen. Bitte auf „Zurück“ tippen und ein anderes wählen.'); }
   }});
 }
 function stopPlayer(){
-  playRun++; player = null; $('frame').replaceChildren();
+  playRun++; player = null; clearInterval(adTimer); showAd(false); $('frame').replaceChildren();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 const ready = () => player && player.getPlayerState;
@@ -493,7 +519,7 @@ $('save').onclick = async () => {
     const v = c => d.querySelector(c).value.trim();
     return {icon:v('.i'), name:v('.n') || v('.s'), q:v('.s') || v('.n'), fresh:d.querySelector('.f').checked,
       subs:v('.u').split('\n').map(l => { const [n, ...q] = l.split('='); return {name:n.trim(), q:q.join('=').trim() || n.trim()}; }).filter(x => x.name)};
-  }).filter(t => t.q)) && store.set('tilesVersion', 3) && store.set('key', key);
+  }).filter(t => t.q)) && store.set('tilesVersion', 4) && store.set('key', key);
   if (!ok) return tell('Speichern ist auf diesem Gerät nicht möglich. Ist der private Modus an?', true);
   if (!key) return tell('Kacheln gespeichert. Es fehlt noch der Schlüssel.', true);
   tell('Schlüssel wird geprüft …'); $('save').disabled = true;
