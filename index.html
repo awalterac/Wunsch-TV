@@ -97,14 +97,43 @@ h2{font-size:28px;margin:32px 0 14px}
 .set textarea{width:100%;font:inherit;font-weight:500;padding:8px 14px;border:2px solid var(--main);border-radius:12px;background:#fff;color:inherit;resize:vertical}
 @media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:700px){.hero{margin:0 calc(50% - 50vw);padding-left:max(20px,calc(50vw - 484px))}}
+/* Startseite: 6 Kacheln passen ohne Scrollen, bei mehr wird die Seite länger */
+#homeView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#homeView>*{flex:none}
+.hero{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:54px;border-radius:0 0 28px 28px}
+.brand{font-size:18px;font-weight:600;line-height:1.25}
+.brand img{width:58px;height:58px;border-radius:15px;flex:none}
+.brand h1,.hero h1{font-size:clamp(17px,5.5vw,26px);margin:2px 0 0}
+#searchForm{margin-top:-40px;padding:12px;border-radius:22px}
+#searchForm input{min-height:62px;padding:8px 16px;font-size:25px;margin-bottom:10px;border-radius:14px}
+#searchForm .row{flex-wrap:nowrap;gap:10px}
+#searchForm .big{flex:1 1 0;min-width:0;min-height:62px;padding:8px 6px;font-size:clamp(17px,5.6vw,23px);gap:6px;border-radius:14px}
+#searchForm .big svg{width:28px;height:28px}
+#homeView h2{font-size:22px;margin:14px 0 8px}
+#homeView .tiles{flex:1 0 auto;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(88px,1fr);gap:10px}
+#homeView .tile{min-height:0;padding:6px 4px;gap:4px;border-radius:20px;font-size:22px;line-height:1.2}
+#homeView .tile span{width:54px;height:54px;font-size:32px}
+#recentBtn{margin-top:10px;min-height:54px;padding:6px;font-size:22px;border-radius:14px}
+#homeView .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:15px}
+#hold{margin:0;min-height:42px;padding:6px 14px;font-size:15px;border-radius:12px}
+#homeView .foot span,#hold{white-space:nowrap}
+@media (max-height:759px){#homeView h2{height:10px;margin:0;overflow:hidden;color:transparent}#homeView .tiles{grid-auto-rows:minmax(84px,1fr);gap:8px}#recentBtn{margin-top:8px;min-height:48px}#hold{min-height:38px}#homeView .foot{margin-top:6px}}
+@media (max-height:669px){#homeView .tiles{grid-template-columns:repeat(3,1fr);gap:8px}#homeView .tile{font-size:clamp(13px,4.3vw,17px);hyphens:none}#homeView .tile span{width:46px;height:46px;font-size:27px}}
+@media (min-width:560px){#homeView .tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:560px) and (min-height:760px){#homeView .tile{font-size:26px;gap:12px}#homeView .tile span{width:92px;height:92px;font-size:52px}.brand h1,.hero h1{font-size:32px}}
+@media (orientation:landscape) and (max-height:520px){
+  .hero{padding-top:6px;padding-bottom:44px}.brand img{width:44px;height:44px}.brand h1,.hero h1{font-size:22px}#searchForm{padding:8px 12px}#searchForm input,#searchForm .big{min-height:52px}
+  #searchForm{display:flex;gap:10px}#searchForm input{flex:1 1 0;min-width:0;margin:0}#searchForm .row{flex:1 1 0}
+  #homeView .tiles{grid-template-columns:repeat(6,1fr)}#homeView .tile{font-size:clamp(14px,2.2vw,20px)}
+  #recentBtn{min-height:44px;font-size:19px}
+}
 </style>
 </head>
 <body>
 
 <main class="view" id="homeView" hidden>
   <header class="hero">
-    <div class="brand"><img src="logo.svg?v=3" alt="">Wunsch-TV</div>
-    <h1>Was möchtest du sehen?</h1>
+    <div class="brand"><img src="logo.svg?v=3" alt=""><div>Wunsch-TV<h1>Was möchtest du sehen?</h1></div></div>
   </header>
   <form id="searchForm" role="search">
     <input id="q" type="text" enterkeyhint="search" autocomplete="off" aria-label="Suche" placeholder="Hier tippen …">
@@ -120,7 +149,7 @@ h2{font-size:28px;margin:32px 0 14px}
   <h2>Oder hier antippen</h2>
   <div class="tiles" id="tiles"></div>
   <button class="big plain" id="recentBtn" hidden>Zuletzt angesehen</button>
-  <div class="foot">Videos von YouTube<br><button id="hold">Einrichtung: 2 Sekunden gedrückt halten</button></div>
+  <div class="foot"><span>Videos von YouTube</span><button id="hold">Einrichtung (halten)</button></div>
 </main>
 
 <main class="view" id="catView" hidden>
