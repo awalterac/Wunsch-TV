@@ -1,6 +1,6 @@
 {
-  "name": "Meine Videos",
-  "short_name": "Meine Videos",
+  "name": "Wunsch-TV",
+  "short_name": "Wunsch-TV",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
