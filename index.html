@@ -120,7 +120,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #playerView .row{flex:none}
 @media (max-width:559px){#playerView .row>.big{padding:10px;gap:8px;font-size:22px}}
 #side{display:none}
-#stage.wide{position:fixed;inset:0;z-index:10;width:100%;height:100%;margin:0;background:#000}
+#stage.wide{margin:0;background:#000}
 #stage.wide #frame{border-radius:0}
 /* Läuft das eigentliche Video, ragt der Player oben und unten über den Rahmen hinaus. Das Bild bleibt gleich groß,
    YouTubes Titel und Logo liegen aber außerhalb. Bei Werbung ist immer alles sichtbar. */
@@ -393,10 +393,7 @@ function show(s){
 function go(s){
   history[current && current.view === 'cat' ? 'replaceState' : 'pushState'](s, ''); show(s);
 }
-addEventListener('popstate', e => {
-  if (wide && !document.fullscreenElement) return setWide(false); // „Zurück“ verlässt zuerst das große Bild
-  show(e.state || {view:'home'});
-});
+addEventListener('popstate', e => show(e.state || {view:'home'}));
 document.querySelectorAll('.back').forEach(b => b.onclick = () => { shownAt = Date.now(); history.back(); });
 
 // Kein Menü beim langen Drücken, außer in den Textfeldern der Einrichtung
@@ -675,16 +672,8 @@ async function openPlayer(v){
 function stopPlayer(){
   playRun++; player = null; resetAd(); showSeek(false); $('frame').replaceChildren(tap); leaveFull();
 }
-// Großes Bild: In der installierten App reicht es, das Fenster zu füllen. Das spart den Browser-Hinweis zum
-// Beenden des Vollbilds. Im normalen Browser-Tab geht es nur über das echte Vollbild, der Hinweis gehört dort dazu.
-const APP = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-let wide = false;
-function setWide(on){ wide = on; $('stage').classList.toggle('wide', on); if (!on) try { screen.orientation.unlock(); } catch {} }
-document.addEventListener('fullscreenchange', () => { if (!APP) setWide(!!document.fullscreenElement); });
-function leaveFull(){
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  else if (wide) history.back(); // siehe popstate
-}
+document.addEventListener('fullscreenchange', () => $('stage').classList.toggle('wide', !!document.fullscreenElement));
+function leaveFull(){ if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
 const ready = () => player && player.getPlayerState;
 $('pp').onclick = $('pp2').onclick = tap.onclick = () => {
   if (!ready()) return;
@@ -694,8 +683,7 @@ $('pp').onclick = $('pp2').onclick = tap.onclick = () => {
 $('again').onclick = () => { if (ready() && !adOn) { player.seekTo(0, true); player.playVideo(); } };
 $('full').onclick = async () => {
   try {
-    if (APP) { setWide(true); history.pushState({...current}, ''); }
-    else await $('stage').requestFullscreen();
+    await $('stage').requestFullscreen();
     await screen.orientation.lock('landscape');
   } catch {}
 };
