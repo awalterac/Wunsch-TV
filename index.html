@@ -24,8 +24,9 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--g1),var(--bg) 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(var(--g1),var(--bg) 460px) no-repeat;color:var(--ink);font:700 22px/1.35 Nunito,system-ui,Roboto,sans-serif}
 button,input{font:inherit;color:inherit}
+input{user-select:text;-webkit-user-select:text}
 button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.98)}
 :focus-visible{outline:4px solid var(--deep);outline-offset:3px}
@@ -75,7 +76,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #homeView .tile span{font-size:36px}
 .foot2{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
 #recentBtn{flex:1;min-width:0;min-height:48px;padding:4px 8px;font-size:clamp(17px,4.9vw,20px);white-space:nowrap}
-#hold{flex:none;min-height:48px;padding:4px 14px;font-size:14px;border-radius:24px;background:none;color:var(--soft);border:2px solid var(--line);user-select:none;-webkit-user-select:none;white-space:nowrap}
+#hold{flex:none;min-height:48px;padding:4px 14px;font-size:14px;border-radius:24px;background:none;color:var(--soft);border:2px solid var(--line);white-space:nowrap}
 #hold.on{background:var(--peach);transition:background 1.5s linear}
 @media (max-height:719px){
   #mic{flex-direction:row;gap:10px;width:100%;height:62px;margin:12px 0 10px;border-radius:31px;font-size:24px;box-shadow:none}#mic svg{width:34px;height:34px}
@@ -119,16 +120,22 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #playerView .row{flex:none}
 @media (max-width:559px){#playerView .row>.big{padding:10px;gap:8px;font-size:22px}}
 #side{display:none}
-#stage:fullscreen{background:#000}
-#stage:fullscreen #frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+#stage.wide{position:fixed;inset:0;z-index:10;width:100%;height:100%;margin:0;background:#000}
+#stage.wide #frame{border-radius:0}
+/* Läuft das eigentliche Video, ragt der Player oben und unten über den Rahmen hinaus. Das Bild bleibt gleich groß,
+   YouTubes Titel und Logo liegen aber außerhalb. Bei Werbung ist immer alles sichtbar. */
+#frame.clean iframe{position:absolute;left:0;top:-160px;height:calc(100% + 320px)}
+#tap{position:absolute;inset:0;display:none}
+#frame.clean #tap{display:block}
 /* Eigene Zeitleiste, nur bei Pause */
-#seek{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;height:58px;padding:0 20px;border-radius:29px;background:rgba(40,28,28,.88);color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+#seek{--x:calc((100cqw - min(100cqw,177.77cqh))/2 + 12px);position:absolute;left:var(--x);right:var(--x);bottom:calc((100cqh - min(100cqh,56.25cqw))/2 + 12px);display:flex;align-items:center;gap:14px;height:58px;padding:0 20px;border-radius:29px;background:rgba(40,28,28,.88);color:#fff;font-size:18px}
+#seek span{flex:none;text-align:center}
 #pos{flex:1;min-width:0;height:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
 #pos::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
 #pos::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
-#stage:fullscreen #seek{left:calc(16px + env(safe-area-inset-left));right:calc(160px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+#stage.wide #seek{left:calc(16px + env(safe-area-inset-left));right:calc(160px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 /* Schwebende Knöpfe: nebeneinander unten rechts, Werbehinweis darüber */
-#stage:fullscreen #side{display:flex;flex-wrap:wrap;justify-content:flex-end;width:min(420px,90vw);pointer-events:none;gap:12px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+#stage.wide #side{display:flex;flex-wrap:wrap;justify-content:flex-end;width:min(420px,90vw);pointer-events:none;gap:12px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 #side button{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:rgba(40,28,28,.82);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
 #side svg{width:30px;height:30px}
 #pp svg{width:1.15em;height:1.15em;flex:none}
@@ -210,7 +217,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   .list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}.ttl{font-size:27px}.chn{font-size:22px}.dur{font-size:23px}
   #playerView h1{font-size:28px}#playerView .big{min-height:78px;font-size:29px}
   #ad,#playErr{font-size:27px;padding:10px 32px}
-  #seek{height:66px;border-radius:33px;font-size:22px}#stage:fullscreen #seek{right:calc(176px + env(safe-area-inset-right))}#side button{width:66px;height:66px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
+  #seek{height:66px;border-radius:33px;font-size:22px}#stage.wide #seek{right:calc(176px + env(safe-area-inset-right))}#side button{width:66px;height:66px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
 }
 @media (min-width:560px) and (orientation:portrait){
   #homeView .tiles,#subs,#looks{grid-template-columns:1fr 1fr}#homeView .tile{font-size:clamp(24px,4.2vw,34px)}
@@ -262,7 +269,8 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
-  <div id="stage"><div id="frame"><div id="seek" hidden><span id="now"></span><input type="range" id="pos" min="0" step="1" aria-label="Stelle im Video"><span id="end"></span></div></div>
+  <div id="stage"><div id="frame"><div id="tap"></div></div>
+    <div id="seek" hidden><span id="now"></span><input type="range" id="pos" min="0" step="1" aria-label="Stelle im Video"><span id="end"></span></div>
     <div id="side"><div id="adSide" hidden></div><span class="brk"></span><button id="pp2"><svg aria-hidden="true"><use href="#iPlay"/></svg></button>
     <button id="small" aria-label="Zurück"><svg aria-hidden="true"><use href="#iBack"/></svg></button></div></div>
   <div id="info"><div id="ad" role="status" hidden></div>
@@ -385,8 +393,14 @@ function show(s){
 function go(s){
   history[current && current.view === 'cat' ? 'replaceState' : 'pushState'](s, ''); show(s);
 }
-addEventListener('popstate', e => show(e.state || {view:'home'}));
+addEventListener('popstate', e => {
+  if (wide && !document.fullscreenElement) return setWide(false); // „Zurück“ verlässt zuerst das große Bild
+  show(e.state || {view:'home'});
+});
 document.querySelectorAll('.back').forEach(b => b.onclick = () => { shownAt = Date.now(); history.back(); });
+
+// Kein Menü beim langen Drücken, außer in den Textfeldern der Einrichtung
+addEventListener('contextmenu', e => { if (!e.target.closest('.set input')) e.preventDefault(); });
 
 /* ---------- Farben ---------- */
 const LOOKS = {rot:'Warmes Rot', blau:'Himmelblau', meer:'Meeresbrise', gruen:'Frühlingswiese',
@@ -583,11 +597,11 @@ function checkAd(){
   if (!ready() || !clip) return;
   const st = player.getPlayerState(), len = player.getDuration() || 0;
   const other = !live && len > 0 && clip.len < len - 3;
-  const on = $('playErr').hidden && (st === -1 ? clip.at > 0 || adOn : other && st !== 0 && st !== 5);
+  const on = $('playErr').hidden && (st === -1 ? other || clip.at > 0 || adOn : other && st !== 0 && st !== 5);
   if (on) { if (!adOn) adNo = 1; moving = Date.now() - moved < 900; setPP(moving); }
   else if (adOn) setPP(st === 1 || st === 3);
   if (!on && !adOn) return;
-  adOn = on;
+  if (adOn !== on) { adOn = on; tidy(); }
   if (on) showSeek(false);
   $('ad').hidden = $('adSide').hidden = !on;
   $('playTitle').hidden = on || !$('playErr').hidden;
@@ -605,17 +619,25 @@ function watchAd(me, isLive){
   adTimer = setInterval(() => { if (me === playRun) checkAd(); }, 300);
 }
 // Zeitleiste: YouTubes eigene ist aus (controls=0), diese erscheint nur bei Pause
-const seek = $('seek');
+const seek = $('seek'), tap = $('tap');
 const clock = t => { t = Math.floor(t); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), z = x => String(x).padStart(2, '0'); return (h ? h + ':' + z(m) : m) + ':' + z(t%60); };
 function drawPos(){ $('now').textContent = clock(+$('pos').value); $('pos').style.setProperty('--p', $('pos').value / $('pos').max * 100 + '%'); }
 function showSeek(on){
   const len = on && ready() && !adOn && !live ? Math.floor(player.getDuration() || 0) : 0;
-  seek.hidden = !len;
-  if (!len) return;
+  if (!len) { seek.hidden = true; return; }
+  if (!seek.hidden) return; // schon offen: die gewählte Stelle nicht mit der alten Zeit überschreiben
+  seek.hidden = false;
   $('pos').max = len; $('pos').value = player.getCurrentTime(); $('end').textContent = clock(len); drawPos();
+  // feste Breite, sonst ändert sich die Leiste beim Ziehen unter dem Finger (9:59 auf 10:00)
+  $('now').style.width = $('end').style.width = clock(len).length * .62 + 'em';
 }
 $('pos').oninput = drawPos;
 $('pos').onchange = () => { if (ready()) player.seekTo(+$('pos').value, true); };
+// Reines Bild ohne YouTube-Einblendungen, nur solange das eigentliche Video dran ist
+function tidy(){
+  const st = ready() ? player.getPlayerState() : -1;
+  if (st !== 3 || adOn) $('frame').classList.toggle('clean', !adOn && [0,1,2].includes(st) && $('playErr').hidden);
+}
 function setPP(playing){
   const text = playing ? 'Anhalten' : 'Abspielen';
   if ($('pp2').getAttribute('aria-label') === text) return;
@@ -632,7 +654,7 @@ async function openPlayer(v){
   f.allowFullscreen = true; f.title = v.title;
   f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?' + new URLSearchParams({
     enablejsapi:1, autoplay:1, controls:0, playsinline:1, rel:0, hl:'de', origin:location.origin});
-  $('frame').replaceChildren(f, seek);
+  $('frame').classList.remove('clean'); $('frame').replaceChildren(f, tap);
   try { await loadYT(); } catch { if (me === playRun) playError(TEXT.offline); return; }
   if (me !== playRun) return;
   player = new YT.Player(f, {events:{
@@ -640,6 +662,7 @@ async function openPlayer(v){
     onStateChange: e => {
       if (me !== playRun) return;
       setPP(e.data === 1 || e.data === 3);
+      tidy();
       if (e.data !== 3) showSeek(e.data === 2); // beim Laden nach dem Verschieben nicht flackern
     },
     onError: () => {
@@ -650,19 +673,31 @@ async function openPlayer(v){
   }});
 }
 function stopPlayer(){
-  playRun++; player = null; resetAd(); showSeek(false); $('frame').replaceChildren(seek); leaveFull();
+  playRun++; player = null; resetAd(); showSeek(false); $('frame').replaceChildren(tap); leaveFull();
 }
-function leaveFull(){ if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+// Großes Bild: In der installierten App reicht es, das Fenster zu füllen. Das spart den Browser-Hinweis zum
+// Beenden des Vollbilds. Im normalen Browser-Tab geht es nur über das echte Vollbild, der Hinweis gehört dort dazu.
+const APP = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+let wide = false;
+function setWide(on){ wide = on; $('stage').classList.toggle('wide', on); if (!on) try { screen.orientation.unlock(); } catch {} }
+document.addEventListener('fullscreenchange', () => { if (!APP) setWide(!!document.fullscreenElement); });
+function leaveFull(){
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (wide) history.back(); // siehe popstate
+}
 const ready = () => player && player.getPlayerState;
-$('pp').onclick = $('pp2').onclick = () => {
+$('pp').onclick = $('pp2').onclick = tap.onclick = () => {
   if (!ready()) return;
   const playing = adOn ? moving : [1,3].includes(player.getPlayerState());
   playing ? player.pauseVideo() : player.playVideo();
 };
 $('again').onclick = () => { if (ready() && !adOn) { player.seekTo(0, true); player.playVideo(); } };
 $('full').onclick = async () => {
-  if (!$('stage').requestFullscreen) return;
-  try { await $('stage').requestFullscreen(); await screen.orientation.lock('landscape'); } catch {}
+  try {
+    if (APP) { setWide(true); history.pushState({...current}, ''); }
+    else await $('stage').requestFullscreen();
+    await screen.orientation.lock('landscape');
+  } catch {}
 };
 $('small').onclick = leaveFull;
 
@@ -674,7 +709,6 @@ hold.onpointerdown = () => { hold.classList.add('on'); timer = setTimeout(() => 
 hold.onpointerup = hold.onpointerleave = hold.onpointercancel = release;
 // Kurzes Antippen zeigt nur, wie es geht
 hold.onclick = () => { hold.textContent = 'Gedrückt halten'; setTimeout(() => { hold.textContent = 'Einrichtung'; }, 2000); };
-hold.oncontextmenu = e => e.preventDefault();
 hold.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go({view:'set'}); } };
 
 const EMOJI = '🎶 📰 🍲 🐱 🐶 🐦 🌷 🌳 🏔️ 🌊 🪑 🎬 🧩 📺 🎭 ⚽ 🚂 ✈️ 🚗 🏰 📖 🧶 🔨 🎨 ⛪ 🩺 💻 ⭐'.split(' ');
