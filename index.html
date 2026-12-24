@@ -109,7 +109,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #playerView{display:flex;flex-direction:column;gap:14px;height:100vh;height:100dvh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #playerView .bar{position:static;margin:0;padding-bottom:0;flex:none}
 #stage{position:relative;flex:0 1 calc((min(100vw,var(--w)) - 36px)*.5625);min-height:120px;container-type:size;display:grid;place-items:center}
-#frame{width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
+#frame{position:relative;width:min(100cqw,177.77cqh);aspect-ratio:16/9;background:#000;border-radius:24px;overflow:hidden}
 #frame iframe{width:100%;height:100%;border:0;display:block}
 #info{flex:none;height:62px;display:flex;align-items:center;justify-content:center}
 #info:has(#playErr:not([hidden])){height:auto}
@@ -121,6 +121,12 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 #side{display:none}
 #stage:fullscreen{background:#000}
 #stage:fullscreen #frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+/* Eigene Zeitleiste, nur bei Pause */
+#seek{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;height:58px;padding:0 20px;border-radius:29px;background:rgba(40,28,28,.88);color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+#pos{flex:1;min-width:0;height:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#pos::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+#pos::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+#stage:fullscreen #seek{left:calc(16px + env(safe-area-inset-left));right:calc(160px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 /* Schwebende Knöpfe: nebeneinander unten rechts, Werbehinweis darüber */
 #stage:fullscreen #side{display:flex;flex-wrap:wrap;justify-content:flex-end;width:min(420px,90vw);pointer-events:none;gap:12px;position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 #side button{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:rgba(40,28,28,.82);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.35)}
@@ -204,7 +210,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
   .list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}.ttl{font-size:27px}.chn{font-size:22px}.dur{font-size:23px}
   #playerView h1{font-size:28px}#playerView .big{min-height:78px;font-size:29px}
   #ad,#playErr{font-size:27px;padding:10px 32px}
-  #side button{width:66px;height:66px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
+  #seek{height:66px;border-radius:33px;font-size:22px}#stage:fullscreen #seek{right:calc(176px + env(safe-area-inset-right))}#side button{width:66px;height:66px}#side svg{width:34px;height:34px}#adSide{font-size:22px;padding:8px 18px;border-radius:22px}
 }
 @media (min-width:560px) and (orientation:portrait){
   #homeView .tiles,#subs,#looks{grid-template-columns:1fr 1fr}#homeView .tile{font-size:clamp(24px,4.2vw,34px)}
@@ -256,7 +262,7 @@ h2{font-size:27px;font-weight:800;margin:28px 0 12px}
 
 <main class="view" id="playerView" hidden>
   <div class="bar"><button class="back"><svg aria-hidden="true"><use href="#iBack"/></svg>Zurück</button></div>
-  <div id="stage"><div id="frame"></div>
+  <div id="stage"><div id="frame"><div id="seek" hidden><span id="now"></span><input type="range" id="pos" min="0" step="1" aria-label="Stelle im Video"><span id="end"></span></div></div>
     <div id="side"><div id="adSide" hidden></div><span class="brk"></span><button id="pp2"><svg aria-hidden="true"><use href="#iPlay"/></svg></button>
     <button id="small" aria-label="Zurück"><svg aria-hidden="true"><use href="#iBack"/></svg></button></div></div>
   <div id="info"><div id="ad" role="status" hidden></div>
@@ -582,6 +588,7 @@ function checkAd(){
   else if (adOn) setPP(st === 1 || st === 3);
   if (!on && !adOn) return;
   adOn = on;
+  if (on) showSeek(false);
   $('ad').hidden = $('adSide').hidden = !on;
   $('playTitle').hidden = on || !$('playErr').hidden;
   if (on) {
@@ -597,6 +604,18 @@ function watchAd(me, isLive){
   resetAd(); live = !!isLive;
   adTimer = setInterval(() => { if (me === playRun) checkAd(); }, 300);
 }
+// Zeitleiste: YouTubes eigene ist aus (controls=0), diese erscheint nur bei Pause
+const seek = $('seek');
+const clock = t => { t = Math.floor(t); const h = Math.floor(t/3600), m = Math.floor(t%3600/60), z = x => String(x).padStart(2, '0'); return (h ? h + ':' + z(m) : m) + ':' + z(t%60); };
+function drawPos(){ $('now').textContent = clock(+$('pos').value); $('pos').style.setProperty('--p', $('pos').value / $('pos').max * 100 + '%'); }
+function showSeek(on){
+  const len = on && ready() && !adOn && !live ? Math.floor(player.getDuration() || 0) : 0;
+  seek.hidden = !len;
+  if (!len) return;
+  $('pos').max = len; $('pos').value = player.getCurrentTime(); $('end').textContent = clock(len); drawPos();
+}
+$('pos').oninput = drawPos;
+$('pos').onchange = () => { if (ready()) player.seekTo(+$('pos').value, true); };
 function setPP(playing){
   const text = playing ? 'Anhalten' : 'Abspielen';
   if ($('pp2').getAttribute('aria-label') === text) return;
@@ -612,13 +631,17 @@ async function openPlayer(v){
   f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   f.allowFullscreen = true; f.title = v.title;
   f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?' + new URLSearchParams({
-    enablejsapi:1, autoplay:1, playsinline:1, rel:0, hl:'de', origin:location.origin});
-  $('frame').replaceChildren(f);
+    enablejsapi:1, autoplay:1, controls:0, playsinline:1, rel:0, hl:'de', origin:location.origin});
+  $('frame').replaceChildren(f, seek);
   try { await loadYT(); } catch { if (me === playRun) playError(TEXT.offline); return; }
   if (me !== playRun) return;
   player = new YT.Player(f, {events:{
     onReady: () => { if (me === playRun) watchAd(me, v.live); },
-    onStateChange: e => { if (me === playRun) setPP(e.data === 1 || e.data === 3); },
+    onStateChange: e => {
+      if (me !== playRun) return;
+      setPP(e.data === 1 || e.data === 3);
+      if (e.data !== 3) showSeek(e.data === 2); // beim Laden nach dem Verschieben nicht flackern
+    },
     onError: () => {
       if (me !== playRun) return;
       leaveFull(); // im großen Bild wäre die Meldung nicht zu sehen
@@ -627,7 +650,7 @@ async function openPlayer(v){
   }});
 }
 function stopPlayer(){
-  playRun++; player = null; resetAd(); $('frame').replaceChildren(); leaveFull();
+  playRun++; player = null; resetAd(); showSeek(false); $('frame').replaceChildren(seek); leaveFull();
 }
 function leaveFull(){ if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
 const ready = () => player && player.getPlayerState;
